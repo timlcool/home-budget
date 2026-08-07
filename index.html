@@ -658,6 +658,15 @@ function renderBudgets() {
     '<div class="hint" style="margin:6px 0">No entries yet for ' + monthName(month) + '.</div>';
 }
 
+function payBtn(c) {
+  return '<button class="' + (c.known ? 'pay' : 'set') + '" data-card="' +
+    esc(c.name) + '" data-act="pay">Payment</button>';
+}
+function setBtn(c) {
+  return '<button class="' + (c.known ? 'set' : 'pay') + '" data-card="' +
+    esc(c.name) + '" data-act="set">Set balance</button>';
+}
+
 function renderCards() {
   var owed = 0, paidOff = 0, unknown = [];
   var ch = state.cards.map(function (c) {
@@ -686,9 +695,11 @@ function renderCards() {
                : '<span class="bal unk">Balance unknown</span>') + '</div>' +
       (c.note ? '<div class="note">' + esc(c.note) + '</div>' : '') + body +
       '<div class="upd"><div class="amount-row"><span class="dollar">$</span>' +
-      '<input id="cb-' + id + '" type="number" inputmode="decimal" step="0.01" placeholder="Amount"></div>' +
-      '<button class="pay" data-card="' + esc(c.name) + '" data-act="pay">Payment</button>' +
-      '<button class="set" data-card="' + esc(c.name) + '" data-act="set">Set balance</button></div>' +
+      '<input id="cb-' + id + '" type="number" inputmode="decimal" step="0.01" placeholder="' +
+      (c.known ? 'Amount' : 'Enter balance') + '"></div>' +
+      // On a card whose balance nobody has entered yet, entering it IS the job,
+      // so that button leads and takes the solid styling.
+      (c.known ? payBtn(c) + setBtn(c) : setBtn(c) + payBtn(c)) + '</div>' +
       (c.updated ? '<div class="meta"><span>Updated ' + esc(c.updated) + '</span></div>' : '') +
       '</div>';
   }).join('');
