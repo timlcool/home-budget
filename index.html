@@ -123,6 +123,43 @@
   .tile .v{font-size:21px; font-weight:800; margin-top:2px}
   .tile .k{font-size:12px; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.4px}
   .tilenote{font-size:11.5px; color:var(--muted); margin:2px 2px 12px; line-height:1.45}
+  .grp{display:flex; justify-content:space-between; align-items:baseline; margin:6px 4px 8px;
+      font-size:13px; font-weight:700; color:var(--muted); text-transform:uppercase;
+      letter-spacing:.5px}
+  .grp span:last-child{font-size:14px; color:var(--ink); letter-spacing:0}
+
+  /* home */
+  .hero{background:var(--accent); color:#fff; border-radius:var(--radius); padding:20px 16px 18px;
+      margin-bottom:12px; text-align:center}
+  .hero .k{font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:.7px; opacity:.85}
+  .hero .v{font-size:42px; font-weight:800; line-height:1.12; margin:4px 0 2px; letter-spacing:-.5px}
+  .hero .v.neg{color:#ffd9d4}
+  .hero .sub{font-size:12.5px; opacity:.9; line-height:1.45}
+  .tile .tsub{font-size:11px; color:var(--muted); margin-top:2px}
+  .due{display:flex; align-items:center; gap:10px; padding:10px 2px; border-top:1px solid var(--line)}
+  .due:first-child{border-top:none}
+  .due .d{flex:none; width:52px; text-align:center; background:var(--bg); border-radius:8px;
+      padding:4px 0; font-size:11px; font-weight:700; color:var(--muted); line-height:1.15}
+  .due .d b{display:block; font-size:15px; color:var(--ink)}
+  .due .what{flex:1; min-width:0; font-size:14.5px; font-weight:600}
+  .due .amt{font-weight:700; font-size:15px}
+  .due.today .d{background:#fdf2e3; color:#8a5209}
+  .glance{display:flex; justify-content:space-between; align-items:baseline; padding:7px 0;
+      font-size:14px}
+  .glance + .glance{border-top:1px solid var(--line)}
+  .glance b{font-size:15px}
+
+  /* goals */
+  .goal .gh{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:3px}
+  .goal .gh .t{font-size:16px; font-weight:700}
+  .goal .gh .n{font-size:19px; font-weight:800}
+  .goal .why{font-size:12.5px; color:var(--muted); margin:0 0 10px}
+  .goal .bar{height:14px; border-radius:7px}
+  .goal .ends{display:flex; justify-content:space-between; font-size:12px; color:var(--muted);
+      margin-top:6px}
+  .goal .need{font-size:13px; margin-top:10px; padding-top:9px; border-top:1px solid var(--line);
+      color:var(--muted)}
+  .goal .need b{color:var(--ink)}
   .cc .head{display:flex; justify-content:space-between; align-items:baseline}
   .cc .head .nm{font-weight:700; font-size:16px}
   .cc .head .bal{font-weight:800; font-size:18px}
@@ -210,8 +247,30 @@
   <div class="banner off" id="bannerOff"><span class="dot"></span><span id="offText">Offline — showing last saved view</span></div>
   <div class="banner sync" id="bannerSync"><span class="dot"></span><span id="syncText"></span></div>
 
+  <!-- HOME -->
+  <div class="view active" id="view-home">
+    <div class="hero">
+      <div class="k">Safe to spend</div>
+      <div class="v" id="safeAmt">–</div>
+      <div class="sub" id="safeSub"></div>
+    </div>
+    <div class="tiles">
+      <div class="tile"><div class="k" id="myBudgetWho">Your budget left</div>
+        <div class="v" id="myBudget">–</div>
+        <div class="tsub" id="myBudgetSub"></div></div>
+      <div class="tile"><div class="k">Bills left to pay</div>
+        <div class="v" id="billsLeft">–</div>
+        <div class="tsub" id="billsLeftSub"></div></div>
+    </div>
+    <div class="card">
+      <div class="section-h">Due in the next 7 days</div>
+      <div id="dueSoon"></div>
+    </div>
+    <div class="card" id="goalGlance"></div>
+  </div>
+
   <!-- ADD -->
-  <div class="view active" id="view-add">
+  <div class="view" id="view-add">
     <div class="card">
       <label>Who</label>
       <div class="seg" id="segPerson"></div>
@@ -242,6 +301,22 @@
       <div class="section-h">Bills &amp; set-asides — tap to mark paid</div>
       <div id="billList"></div>
     </div>
+    <div class="card">
+      <button class="btn" id="obToggle" style="background:var(--card); color:var(--accent);
+        border:1.5px solid var(--accent); margin:0">+ Add a one-off expense</button>
+      <div id="obForm" style="display:none">
+        <label>What is it</label>
+        <input id="obItem" type="text" placeholder="e.g. Car repair, vet, gift">
+        <label>Amount</label>
+        <div class="amount-row"><span class="dollar">$</span>
+          <input id="obAmt" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0.00"></div>
+        <label>Due date</label>
+        <input id="obDue" type="date">
+        <button class="btn" id="obSave">Add to this pay period</button>
+        <div class="hint">Goes on the Bills sheet in your spreadsheet like any other bill —
+          it counts in the totals and you check it off when it's paid.</div>
+      </div>
+    </div>
   </div>
 
   <!-- BUDGET -->
@@ -258,8 +333,32 @@
     </div>
   </div>
 
-  <!-- CARDS -->
-  <div class="view" id="view-cards">
+  <!-- GOALS -->
+  <div class="view" id="view-goals">
+    <div class="card" id="goalDebt"></div>
+    <div class="card" id="goalRetire"></div>
+
+    <div class="card">
+      <div class="section-h">Monthly check-in</div>
+      <div class="hint" style="text-align:left; margin:0 0 4px">
+        Update these once a month from Empower and your bank. Everything above recalculates.</div>
+      <label>401(a) balance</label>
+      <div class="amount-row"><span class="dollar">$</span>
+        <input id="ciA" type="number" inputmode="decimal" step="0.01" placeholder="0"></div>
+      <label>457(b) balance</label>
+      <div class="amount-row"><span class="dollar">$</span>
+        <input id="ci457" type="number" inputmode="decimal" step="0.01" placeholder="0"></div>
+      <label>Other savings</label>
+      <div class="amount-row"><span class="dollar">$</span>
+        <input id="ciSav" type="number" inputmode="decimal" step="0.01" placeholder="0"></div>
+      <label>Going in per year (you + City match)</label>
+      <div class="amount-row"><span class="dollar">$</span>
+        <input id="ciCon" type="number" inputmode="decimal" step="0.01" placeholder="0"></div>
+      <button class="btn" id="ciSave">Save check-in</button>
+      <div class="hint" id="ciWhen"></div>
+    </div>
+
+    <div class="section-h" style="margin-top:16px">What you owe</div>
     <div class="tiles">
       <div class="tile"><div class="k">Total owed</div><div class="v" id="totOwed">–</div></div>
       <div class="tile"><div class="k">Paid off so far</div><div class="v" id="totPaid" style="color:var(--ok)">–</div></div>
@@ -271,10 +370,14 @@
         border:1.5px solid var(--line); margin:0">Lock app</button>
     </div>
   </div>
+
 </div>
 
 <nav>
-  <button id="nav-add" class="on" data-v="add">
+  <button id="nav-home" class="on" data-v="home">
+    <svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>
+    Home</button>
+  <button id="nav-add" data-v="add">
     <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
     Add</button>
   <button id="nav-bills" data-v="bills">
@@ -283,9 +386,9 @@
   <button id="nav-budget" data-v="budget">
     <svg viewBox="0 0 24 24"><line x1="4" y1="20" x2="4" y2="10"/><line x1="10" y1="20" x2="10" y2="4"/><line x1="16" y1="20" x2="16" y2="14"/><line x1="22" y1="20" x2="22" y2="8"/></svg>
     Budget</button>
-  <button id="nav-cards" data-v="cards">
-    <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-    Cards</button>
+  <button id="nav-goals" data-v="goals">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/></svg>
+    Goals</button>
 </nav>
 
 <div id="toast"></div>
@@ -332,6 +435,17 @@ function fmt(n) {
     { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
   return neg ? '-' + s : s;
 }
+// Projections and balances read better without cents.
+function fmt0(n) { return fmt(Math.round(Number(n) || 0)); }
+
+function niceMonth(iso) {
+  if (!iso) return '';
+  var p = String(iso).split('-');
+  if (p.length < 2) return String(iso);
+  return new Date(+p[0], +p[1] - 1, 1)
+    .toLocaleString('en-US', { month: 'short', year: 'numeric' });
+}
+
 function monthName(m) {
   var p = m.split('-');
   return new Date(+p[0], +p[1] - 1, 1).toLocaleString('en-US', { month: 'long', year: 'numeric' });
@@ -539,7 +653,7 @@ function lock(msg) {
 
 // ---------- view switching ----------
 function show(v) {
-  ['add', 'bills', 'budget', 'cards'].forEach(function (x) {
+  ['home', 'add', 'bills', 'budget', 'goals'].forEach(function (x) {
     $('view-' + x).classList.toggle('active', x === v);
     $('nav-' + x).classList.toggle('on', x === v);
   });
@@ -580,7 +694,211 @@ function addHint() {
 function render() {
   $('monthLabel').textContent = monthName(month);
   if (!state) return;
-  addHint(); renderPeriod(); renderBudgets(); renderCards();
+  addHint(); renderHome(); renderPeriod(); renderBudgets(); renderCards(); renderGoals();
+}
+
+// ---------- projections ----------
+// Settings arrive as strings from the sheet; treat blanks as zero.
+function setting(key, dflt) {
+  var v = state && state.settings ? state.settings[key] : undefined;
+  if (v === undefined || v === null || v === '') return dflt;
+  return v;
+}
+function num(key, dflt) {
+  var n = parseFloat(setting(key, ''));
+  return isNaN(n) ? (dflt || 0) : n;
+}
+
+// Avalanche simulation: pay every minimum, throw the rest at the highest APR.
+// Mirrors the engine in the Excel workbook.
+function projectDebtFree() {
+  var debts = (state.cards || []).filter(function (c) { return c.known && c.balance > 0; })
+    .map(function (c) {
+      return { name: c.name, bal: c.balance, apr: c.apr || 0, pay: c.payment || 0 };
+    })
+    .sort(function (a, b) { return b.apr - a.apr; });
+  if (!debts.length) return { months: 0, total: 0, interest: 0, done: true };
+
+  var budget = num('debt_monthly', 0);
+  var minSum = debts.reduce(function (t, d) { return t + d.pay; }, 0);
+  if (budget < minSum) budget = minSum;              // never pay less than the minimums
+  var total = debts.reduce(function (t, d) { return t + d.bal; }, 0);
+  if (budget <= 0) return { months: -1, total: total, interest: 0, done: false };
+
+  var interest = 0;
+  for (var m = 1; m <= 600; m++) {
+    var pool = budget, i;
+    for (i = 0; i < debts.length; i++) {
+      var d = debts[i];
+      if (d.bal <= 0) continue;
+      var int_ = d.bal * (d.apr / 12);
+      interest += int_;
+      d.bal += int_;
+      var pay = Math.min(d.bal, d.pay, pool);
+      d.bal -= pay; pool -= pay;
+    }
+    for (i = 0; i < debts.length && pool > 0.005; i++) {
+      if (debts[i].bal <= 0) continue;
+      var extra = Math.min(debts[i].bal, pool);
+      debts[i].bal -= extra; pool -= extra;
+    }
+    var rem = debts.reduce(function (t, d) { return t + Math.max(0, d.bal); }, 0);
+    if (rem < 0.01) return { months: m, total: total, interest: interest, done: false };
+  }
+  return { months: -1, total: total, interest: interest, done: false };
+}
+
+function monthsUntil(iso) {
+  if (!iso) return 0;
+  var p = String(iso).split('-');
+  var t = new Date(+p[0], +p[1] - 1, +p[2] || 1);
+  var n = new Date();
+  return Math.max(0, (t.getFullYear() - n.getFullYear()) * 12 + (t.getMonth() - n.getMonth()));
+}
+
+// Future value of what is invested now plus what keeps going in.
+function projectRetirement() {
+  var now = num('balance_401a', 0) + num('balance_457', 0);
+  var perYear = num('annual_contribution', 0);
+  var r = num('return_rate', 0.06);
+  var m = monthsUntil(setting('retire_date', ''));
+  var yrs = m / 12;
+  var grown = now * Math.pow(1 + r, yrs);
+  // contributions paid monthly, credited through to the retirement date
+  var added = 0;
+  if (perYear > 0 && m > 0) {
+    var rm = Math.pow(1 + r, 1 / 12) - 1;
+    added = (perYear / 12) * (Math.pow(1 + rm, m) - 1) / (rm || 1);
+  }
+  var projected = grown + added;
+  var target = num('retirement_target', 0) || projected;
+  return { now: now, projected: projected, target: target, months: m, years: yrs,
+           swrMonthly: projected * 0.04 / 12 };
+}
+
+// ---------- home ----------
+function renderHome() {
+  var p = state.period;
+
+  // Safe to spend: what's left of this period's income once every bill and
+  // set-aside is accounted for, less anything already over budget.
+  var overspend = 0;
+  state.budgets.forEach(function (b) { overspend += Math.max(0, b.spent - b.budget); });
+  var safe = p ? p.cashLeft - overspend : 0;
+  var el = $('safeAmt');
+  el.textContent = p ? fmt0(safe) : '–';
+  el.classList.toggle('neg', safe < 0);
+  $('safeSub').textContent = p
+    ? 'After all ' + fmt0(p.budgeted) + ' of bills and set-asides for ' + p.name +
+      (overspend > 0 ? ', and ' + fmt0(overspend) + ' over budget' : '')
+    : '';
+
+  // the logged-in person's own envelopes
+  var mine = state.budgets.filter(function (b) { return b.person === person; });
+  var mineLeft = 0, mineTotal = 0;
+  mine.forEach(function (b) { mineLeft += b.budget - b.spent; mineTotal += b.budget; });
+  $('myBudgetWho').textContent = person + "'s budget left";
+  $('myBudget').textContent = mine.length ? fmt(mineLeft) : '–';
+  $('myBudget').style.color = mineLeft < 0 ? 'var(--over)' : '';
+  $('myBudgetSub').textContent = mine.length ? 'of ' + fmt(mineTotal) + ' this month' : '';
+
+  var unpaid = p ? p.bills.filter(function (b) { return !b.paid; }) : [];
+  $('billsLeft').textContent = p ? fmt0(p.left) : '–';
+  $('billsLeftSub').textContent = p
+    ? unpaid.length + ' of ' + p.bills.length + ' still to pay' : '';
+
+  // next 7 days
+  var today = todayStr();
+  var horizon = new Date(); horizon.setDate(horizon.getDate() + 7);
+  var hIso = horizon.getFullYear() + '-' + pad(horizon.getMonth() + 1) + '-' + pad(horizon.getDate());
+  var soon = unpaid.filter(function (b) {
+    return b.dueISO && b.dueISO <= hIso;
+  }).sort(function (a, b) { return a.dueISO < b.dueISO ? -1 : 1; });
+
+  $('dueSoon').innerHTML = soon.length ? soon.map(function (b) {
+    var d = b.dueISO.split('-');
+    var dt = new Date(+d[0], +d[1] - 1, +d[2]);
+    var late = b.dueISO < today;
+    return '<div class="due' + (b.dueISO <= today ? ' today' : '') + '">' +
+      '<span class="d">' + dt.toLocaleString('en-US', { month: 'short' }) +
+      '<b>' + dt.getDate() + '</b></span>' +
+      '<span class="what">' + esc(b.item) +
+      (b.auto ? '<span class="auto-b">AUTO</span>' : '') +
+      (late ? '<div class="n" style="color:var(--over);font-size:12px;font-weight:600">overdue</div>' : '') +
+      '</span><span class="amt">' + fmt(b.amount) + '</span></div>';
+  }).join('') : '<div class="hint" style="margin:6px 0">Nothing due in the next 7 days.</div>';
+
+  // goal glance
+  var d = projectDebtFree(), rt = projectRetirement();
+  var g = '<div class="section-h">Where you are headed</div>';
+  g += '<div class="glance"><span>Debt free</span><b>' +
+    (d.done ? 'Done' : d.months > 0 ? esc(monthLabelFrom(d.months)) : 'add balances') + '</b></div>';
+  g += '<div class="glance"><span>Retirement at 68</span><b>' +
+    (rt.projected > 0 ? fmt0(rt.projected) : 'add balances') + '</b></div>';
+  $('goalGlance').innerHTML = g;
+}
+
+function monthLabelFrom(months) {
+  var d = new Date();
+  d.setDate(1);
+  d.setMonth(d.getMonth() + months);
+  return d.toLocaleString('en-US', { month: 'short', year: 'numeric' });
+}
+
+// ---------- goals ----------
+function renderGoals() {
+  var d = projectDebtFree();
+  var paid = 0;
+  state.cards.forEach(function (c) {
+    if (c.known && c.start > 0) paid += Math.max(0, c.start - c.balance);
+    else if (!c.known) paid += c.paidLogged;
+  });
+  var startTotal = d.total + paid;
+  var pctPaid = startTotal > 0 ? Math.min(100, paid / startTotal * 100) : 0;
+  var h = '<div class="goal">' +
+    '<div class="gh"><span class="t">Debt free</span><span class="n">' +
+    (d.done ? 'Done' : d.months > 0 ? esc(monthLabelFrom(d.months)) : '—') + '</span></div>' +
+    '<div class="why">' + (d.months > 0
+      ? fmt0(d.total) + ' left at ' + fmt0(num('debt_monthly', 0)) + '/mo · about ' +
+        fmt0(d.interest) + ' of interest to get there'
+      : d.done ? 'Every balance you track is clear.'
+               : 'Add balances on the cards and loans below to see a date.') + '</div>' +
+    '<div class="bar"><i style="width:' + pctPaid + '%"></i></div>' +
+    '<div class="ends"><span>' + fmt0(paid) + ' paid off</span><span>' +
+    fmt0(d.total) + ' to go</span></div>';
+  if (d.months > 0) {
+    h += '<div class="need">At <b>' + fmt0(num('debt_monthly', 0)) + '</b> a month, that is <b>' +
+      d.months + ' more ' + (d.months === 1 ? 'month' : 'months') + '</b>.</div>';
+  }
+  h += '</div>';
+  $('goalDebt').innerHTML = h;
+
+  var rt = projectRetirement();
+  var pct = rt.target > 0 ? Math.min(100, rt.now / rt.target * 100) : 0;
+  var yrs = Math.floor(rt.months / 12), mos = rt.months % 12;
+  var when = yrs > 0 ? yrs + 'y ' + mos + 'm' : mos + ' months';
+  var need = rt.projected > 0
+    ? 'Projected to be worth <b>' + fmt0(rt.projected) + '</b> by then — about <b>' +
+      fmt0(rt.swrMonthly) + '/mo</b> at a 4% withdrawal, on top of ' +
+      fmt0(num('ss_at_68', 0) + num('pension_monthly', 0)) + '/mo from Social Security and pensions.'
+    : 'Enter your balances in the check-in below and this fills in.';
+  $('goalRetire').innerHTML = '<div class="goal">' +
+    '<div class="gh"><span class="t">Retirement at 68</span><span class="n">' +
+    (rt.now > 0 ? fmt0(rt.now) : '—') + '</span></div>' +
+    '<div class="why">Saved now, against a projected ' +
+    (rt.projected > 0 ? fmt0(rt.projected) : '—') + ' at retirement · ' + when + ' to go</div>' +
+    '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
+    '<div class="ends"><span>' + Math.round(pct) + '% of the way</span><span>' +
+    esc(niceMonth(setting('retire_date', ''))) + '</span></div>' +
+    '<div class="need">' + need + '</div></div>';
+
+  // prefill the check-in with whatever is stored
+  if (document.activeElement !== $('ciA')) $('ciA').value = setting('balance_401a', '');
+  if (document.activeElement !== $('ci457')) $('ci457').value = setting('balance_457', '');
+  if (document.activeElement !== $('ciSav')) $('ciSav').value = setting('other_savings', '');
+  if (document.activeElement !== $('ciCon')) $('ciCon').value = setting('annual_contribution', '');
+  $('ciWhen').textContent = setting('checkin_date', '')
+    ? 'Last check-in ' + setting('checkin_date', '') : 'No check-in saved yet.';
 }
 
 function renderPeriod() {
@@ -667,25 +985,35 @@ function setBtn(c) {
     esc(c.name) + '" data-act="set">Set balance</button>';
 }
 
-function renderCards() {
-  var owed = 0, paidOff = 0, unknown = [];
-  var ch = state.cards.map(function (c) {
-    if (c.known) {
-      owed += c.balance;
-      if (c.start > 0) paidOff += Math.max(0, c.start - c.balance);
-    } else {
-      unknown.push(c.name);
-      paidOff += c.paidLogged;
-    }
+// Months to clear a balance. With an APR this is real amortization; without one
+// it falls back to balance / payment, which understates a long loan.
+function monthsLeft(c) {
+  if (!c.known || c.payment <= 0 || c.balance <= 0) return 0;
+  if (!c.apr) return Math.ceil(c.balance / c.payment);
+  var r = c.apr / 12;
+  if (c.payment <= c.balance * r) return -1;      // payment never clears the interest
+  return Math.ceil(-Math.log(1 - r * c.balance / c.payment) / Math.log(1 + r));
+}
+
+function cardHtml(c, totals) {
+  if (c.known) {
+    totals.owed += c.balance;
+    if (c.start > 0) totals.paidOff += Math.max(0, c.start - c.balance);
+  } else {
+    totals.unknown.push(c.name);
+    totals.paidOff += c.paidLogged;
+  }
     var pct = (c.known && c.start > 0) ?
       Math.max(0, Math.min(100, (1 - c.balance / c.start) * 100)) : 0;
-    var months = (c.known && c.payment > 0 && c.balance > 0) ? Math.ceil(c.balance / c.payment) : 0;
+    var months = monthsLeft(c);
     var id = c.name.replace(/[^a-z0-9]/gi, '_');
     var body = c.known
       ? '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
         '<div class="meta"><span>' + Math.round(pct) + '% paid off</span><span>' +
         (c.balance <= 0 ? 'Paid in full' :
-          (c.payment > 0 ? fmt(c.payment) + '/mo · ~' + months + ' mo left' : '')) + '</span></div>'
+          (c.payment > 0
+            ? fmt(c.payment) + '/mo · ' + (months < 0 ? 'payment too low' : '~' + months + ' mo left')
+            : '')) + '</span></div>'
       : '<div class="meta"><span>Payments logged: <b style="color:var(--ok)">' +
         fmt(c.paidLogged) + '</b></span>' +
         (c.lastPay ? '<span>last ' + esc(c.lastPay) + '</span>' : '') + '</div>';
@@ -702,14 +1030,31 @@ function renderCards() {
       (c.known ? payBtn(c) + setBtn(c) : setBtn(c) + payBtn(c)) + '</div>' +
       (c.updated ? '<div class="meta"><span>Updated ' + esc(c.updated) + '</span></div>' : '') +
       '</div>';
-  }).join('');
-  $('totOwed').textContent = fmt(owed);
-  $('totPaid').textContent = fmt(paidOff);
-  $('owedNote').textContent = unknown.length
-    ? 'Total owed covers known balances only — ' + unknown.join(' & ') + ' not included yet. ' +
+}
+
+function renderCards() {
+  var totals = { owed: 0, paidOff: 0, unknown: [] };
+  var groups = [
+    { key: 'Card', label: 'Credit cards' },
+    { key: 'Loan', label: 'Loans' }
+  ];
+  var html = '';
+  groups.forEach(function (g) {
+    var rows = state.cards.filter(function (c) { return (c.type || 'Card') === g.key; });
+    if (!rows.length) return;
+    var before = totals.owed;
+    var body = rows.map(function (c) { return cardHtml(c, totals); }).join('');
+    var sub = totals.owed - before;
+    html += '<div class="grp"><span>' + g.label + '</span><span>' + fmt(sub) + '</span></div>' + body;
+  });
+  $('cardList').innerHTML = html;
+
+  $('totOwed').textContent = fmt(totals.owed);
+  $('totPaid').textContent = fmt(totals.paidOff);
+  $('owedNote').textContent = totals.unknown.length
+    ? 'Total owed covers known balances only — ' + totals.unknown.join(', ') + ' not included yet. ' +
       '"Payment" logs a payment; "Set balance" enters the statement balance.'
     : '"Payment" logs a payment and reduces the balance; "Set balance" enters the statement balance.';
-  $('cardList').innerHTML = ch;
 }
 
 // ---------- actions ----------
@@ -738,6 +1083,56 @@ function bindEvents() {
   $('save').addEventListener('click', saveExpense);
   $('lockBtn').addEventListener('click', function () { lock('Locked'); });
 
+  $('obToggle').addEventListener('click', function () {
+    var open = $('obForm').style.display !== 'none';
+    $('obForm').style.display = open ? 'none' : 'block';
+    $('obToggle').textContent = open ? '+ Add a one-off expense' : 'Never mind';
+    if (!open) { $('obDue').value = todayStr(); $('obItem').focus(); }
+  });
+
+  $('obSave').addEventListener('click', function () {
+    var item = $('obItem').value.trim();
+    var amt = parseFloat($('obAmt').value);
+    if (!item) { toast('Name the expense'); return; }
+    if (!amt || amt <= 0) { toast('Enter an amount'); return; }
+    if (!curPeriod) { toast('No pay period loaded yet'); return; }
+    var due = $('obDue').value || todayStr();
+    $('obItem').value = ''; $('obAmt').value = '';
+    $('obForm').style.display = 'none';
+    $('obToggle').textContent = '+ Add a one-off expense';
+    mutate({ action: 'addBill', bperiod: curPeriod, item: item, amount: amt, due: due,
+             month: month, period: curPeriod },
+      'Added ' + item + ' · ' + fmt(amt), function () {
+        if (!state || !state.period) return;
+        var p2 = due.split('-');
+        state.period.bills.push({ row: -1, item: item, amount: amt, paid: false, auto: false,
+          dueISO: due,
+          due: new Date(+p2[0], +p2[1] - 1, +p2[2])
+            .toLocaleString('en-US', { month: 'short', day: 'numeric' }) });
+        state.period.bills.sort(function (a, b) { return a.dueISO < b.dueISO ? -1 : 1; });
+        state.period.budgeted += amt;
+        state.period.left += amt;
+        state.period.cashLeft -= amt;
+      });
+  });
+
+  $('ciSave').addEventListener('click', function () {
+    var p = { action: 'saveSettings', month: month, period: curPeriod,
+              s_balance_401a: $('ciA').value.trim(),
+              s_balance_457: $('ci457').value.trim(),
+              s_other_savings: $('ciSav').value.trim(),
+              s_annual_contribution: $('ciCon').value.trim(),
+              s_checkin_date: todayStr() };
+    mutate(p, 'Check-in saved', function () {
+      if (!state.settings) state.settings = {};
+      state.settings.balance_401a = p.s_balance_401a;
+      state.settings.balance_457 = p.s_balance_457;
+      state.settings.other_savings = p.s_other_savings;
+      state.settings.annual_contribution = p.s_annual_contribution;
+      state.settings.checkin_date = p.s_checkin_date;
+    });
+  });
+
   document.querySelectorAll('nav button[data-v]').forEach(function (b) {
     b.addEventListener('click', function () { show(b.dataset.v); });
   });
@@ -751,6 +1146,7 @@ function bindEvents() {
     var b = ev.target.closest('button[data-row]');
     if (!b) return;
     var row = Number(b.dataset.row), nowPaid = b.dataset.paid !== '1';
+    if (row < 2) { toast('Still syncing — try again in a moment'); return; }
     mutate({ action: 'togglePaid', row: row, paid: nowPaid ? 1 : 0,
              month: month, period: curPeriod }, null, function () {
       if (!state || !state.period) return;
