@@ -2,7 +2,7 @@
    Caches the app shell so it opens instantly and works with no signal.
    API traffic is never cached here — the page keeps its own last-known copy. */
 
-var VERSION = 'fb-v5';
+var VERSION = 'fb-v6';
 var SHELL = [
   './',
   './index.html',

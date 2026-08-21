@@ -136,6 +136,9 @@
   .hero .v.neg{color:#ffd9d4}
   .hero .sub{font-size:12.5px; opacity:.9; line-height:1.45}
   .tile .tsub{font-size:11px; color:var(--muted); margin-top:2px}
+  .tiles.three .tile{padding:10px 10px}
+  .tiles.three .tile .k{font-size:10.5px; letter-spacing:.3px}
+  .tiles.three .tile .v{font-size:17px}
   .due{display:flex; align-items:center; gap:10px; padding:10px 2px; border-top:1px solid var(--line)}
   .due:first-child{border-top:none}
   .due .d{flex:none; width:52px; text-align:center; background:var(--bg); border-radius:8px;
@@ -254,11 +257,14 @@
       <div class="v" id="safeAmt">–</div>
       <div class="sub" id="safeSub"></div>
     </div>
-    <div class="tiles">
-      <div class="tile"><div class="k" id="myBudgetWho">Your budget left</div>
+    <div class="tiles three">
+      <div class="tile"><div class="k">Food/House left</div>
+        <div class="v" id="foodLeft">–</div>
+        <div class="tsub" id="foodSub"></div></div>
+      <div class="tile"><div class="k" id="myBudgetWho">My allowance</div>
         <div class="v" id="myBudget">–</div>
         <div class="tsub" id="myBudgetSub"></div></div>
-      <div class="tile"><div class="k">Bills left to pay</div>
+      <div class="tile"><div class="k">Bills to pay</div>
         <div class="v" id="billsLeft">–</div>
         <div class="tsub" id="billsLeftSub"></div></div>
     </div>
@@ -401,7 +407,7 @@
 
 var CFG = window.BUDGET_CONFIG || {};
 var PEOPLE = CFG.PEOPLE || ['Tim', 'Denice'];
-var CATS = CFG.CATEGORIES || ['Personal', 'Groceries'];
+var CATS = CFG.CATEGORIES || ['Food/Household', 'Allowance'];
 var LS = {
   pin: 'fb_pin', person: 'fb_person', cat: 'fb_cat',
   state: 'fb_state', queue: 'fb_queue', stamp: 'fb_stamp'
@@ -412,6 +418,7 @@ var queue = load(LS.queue, []);         // pending mutations
 var pin = localStorage.getItem(LS.pin) || '';
 var person = localStorage.getItem(LS.person) || PEOPLE[1] || PEOPLE[0];
 var cat = localStorage.getItem(LS.cat) || CATS[0];
+if (CATS.indexOf(cat) < 0) cat = CATS[0];
 var month = todayStr().slice(0, 7);
 var curPeriod = null;
 var syncing = false;
@@ -680,14 +687,26 @@ function renderBanners() {
   }
 }
 
+// An expense accrues to the spender's own row for that category if one exists,
+// otherwise to the shared Household row. Mirrors the backend exactly.
+function budgetFor(who, category) {
+  var fallback = null;
+  for (var i = 0; i < state.budgets.length; i++) {
+    var b = state.budgets[i];
+    if (b.category !== category) continue;
+    if (b.person === who) return b;
+    if (b.person === 'Household') fallback = b;
+  }
+  return fallback;
+}
+
 function addHint() {
   var h = $('addHint');
   if (!state) { h.textContent = ''; return; }
-  var b = state.budgets.filter(function (x) {
-    return x.person === person && x.category === cat;
-  })[0];
+  var b = budgetFor(person, cat);
   if (!b) { h.textContent = ''; return; }
-  h.innerHTML = esc(person) + ' · ' + esc(cat) + ': <b>' + fmt(b.budget - b.spent) +
+  var label = b.person === 'Household' ? 'Shared ' + esc(cat) : esc(person) + "'s " + esc(cat);
+  h.innerHTML = label + ': <b>' + fmt(b.budget - b.spent) +
     '</b> left of ' + fmt(b.budget) + ' this month';
 }
 
@@ -793,14 +812,21 @@ function renderHome() {
       (overspend > 0 ? ', and ' + fmt0(overspend) + ' over budget' : '')
     : '';
 
-  // the logged-in person's own envelopes
+  // shared Food/Household pot
+  var food = null;
+  state.budgets.forEach(function (b) { if (b.person === 'Household') food = food || b; });
+  $('foodLeft').textContent = food ? fmt0(food.budget - food.spent) : '–';
+  $('foodLeft').style.color = food && food.spent > food.budget ? 'var(--over)' : '';
+  $('foodSub').textContent = food ? 'of ' + fmt0(food.budget) : '';
+
+  // the logged-in person's own allowance
   var mine = state.budgets.filter(function (b) { return b.person === person; });
   var mineLeft = 0, mineTotal = 0;
   mine.forEach(function (b) { mineLeft += b.budget - b.spent; mineTotal += b.budget; });
-  $('myBudgetWho').textContent = person + "'s budget left";
-  $('myBudget').textContent = mine.length ? fmt(mineLeft) : '–';
+  $('myBudgetWho').textContent = person + "'s allowance";
+  $('myBudget').textContent = mine.length ? fmt0(mineLeft) : '–';
   $('myBudget').style.color = mineLeft < 0 ? 'var(--over)' : '';
-  $('myBudgetSub').textContent = mine.length ? 'of ' + fmt(mineTotal) + ' this month' : '';
+  $('myBudgetSub').textContent = mine.length ? 'of ' + fmt0(mineTotal) : '';
 
   var unpaid = p ? p.bills.filter(function (b) { return !b.paid; }) : [];
   $('billsLeft').textContent = p ? fmt0(p.left) : '–';
@@ -935,10 +961,11 @@ function renderPeriod() {
 
 function renderBudgets() {
   var html = '';
-  PEOPLE.slice().reverse().forEach(function (who) {
+  var sections = ['Household'].concat(PEOPLE.slice().reverse());
+  sections.forEach(function (who) {
     var rows = state.budgets.filter(function (b) { return b.person === who; });
     if (!rows.length) return;
-    html += '<div class="section-h">' + esc(who) + '</div>';
+    html += '<div class="section-h">' + (who === 'Household' ? 'Shared' : esc(who)) + '</div>';
     rows.forEach(function (b) {
       var pct = b.budget ? Math.min(b.spent / b.budget * 100, 100) : 0;
       var cls = b.spent > b.budget ? 'over' : (b.spent > b.budget * 0.8 ? 'warn' : '');
@@ -952,7 +979,7 @@ function renderBudgets() {
   var totB = 0, totS = 0;
   state.budgets.forEach(function (b) { totB += b.budget; totS += b.spent; });
   html += '<div class="brow" style="border-top:1px solid var(--line); padding-top:10px">' +
-    '<div class="t"><span class="who">Household total</span><span class="amt">' +
+    '<div class="t"><span class="who">Everything together</span><span class="amt">' +
     fmt(totS) + ' of ' + fmt(totB) + '</span></div>' +
     '<div class="left"><b class="' + (totB - totS < 0 ? 'neg' : '') + '">' + fmt(totB - totS) +
     '</b> left this month</div></div>';
@@ -1073,9 +1100,8 @@ function saveExpense() {
     if (!state || date.slice(0, 7) !== month) return;
     state.entries.unshift({ id: id, date: date, person: person, category: cat,
                             amount: amt, note: note, _pending: true });
-    state.budgets.forEach(function (b) {
-      if (b.person === person && b.category === cat) b.spent += amt;
-    });
+    var b = budgetFor(person, cat);
+    if (b) b.spent += amt;
   });
 }
 
@@ -1170,9 +1196,8 @@ function bindEvents() {
         if (!state) return;
         state.entries = state.entries.filter(function (e) {
           if (e.id !== id) return true;
-          state.budgets.forEach(function (b2) {
-            if (b2.person === e.person && b2.category === e.category) b2.spent -= e.amount;
-          });
+          var b2 = budgetFor(e.person, e.category);
+          if (b2) b2.spent -= e.amount;
           return false;
         });
       });
