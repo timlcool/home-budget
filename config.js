@@ -1,16 +1,13 @@
-// Family Budget — your settings.
-// This is the ONLY file you need to edit. App updates never touch it.
+// Family Budget — your settings. The ONLY file you edit.
 
 window.BUDGET_CONFIG = {
 
-  // Paste your Apps Script web app URL here. It must end in /exec
-  // (Apps Script editor > Deploy > Manage deployments > copy the Web app URL)
-  API_URL: 'https://script.google.com/macros/s/AKfycbxb1SraQqXaRi4VW5ZwVXNmM5JVl-ADExljE7mPpJatquGYDpB4k_Ty7EcbY9cxPcLrfA/exec',
+  // Paste the /exec URL of your NEW Apps Script deployment here.
+  API_URL: 'PASTE_YOUR_EXEC_URL_HERE',
 
-  // Names shown on the Who buttons. Must match the Budgets tab in your sheet.
+  // Names on the Who buttons. Must match the Owner column on the Budgets sheet.
   PEOPLE: ['Tim', 'Denice'],
 
-  // Categories shown on the Category buttons.
-  // Food/Household is a shared pot; Allowance is tracked per person.
-  CATEGORIES: ['Food/Household', 'Allowance']
+  // The two kinds of spending. Household/Groceries is shared; Allowance is per person.
+  CATEGORIES: ['Household/Groceries', 'Allowance']
 };

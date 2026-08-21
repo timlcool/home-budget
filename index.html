@@ -27,7 +27,7 @@
   input{-webkit-user-select:text; user-select:text}
   header{padding:calc(14px + var(--safe-top)) 16px 10px; display:flex; align-items:baseline;
          justify-content:space-between; background:var(--card); border-bottom:1px solid var(--line)}
-  header h1{font-size:19px; margin:0; letter-spacing:.2px}
+  header h1{font-size:19px; margin:0}
   header .sub{font-size:13px; color:var(--muted)}
   .wrap{padding:12px 12px 0; max-width:560px; margin:0 auto}
   .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
@@ -42,13 +42,14 @@
   .banner .dot{width:8px; height:8px; border-radius:50%; background:currentColor; flex:none}
 
   .seg{display:flex; gap:8px; margin-bottom:12px}
-  .seg button{flex:1; padding:13px 0; font-size:16px; font-weight:600; border-radius:12px;
-      border:1.5px solid var(--line); background:var(--card); color:var(--muted); cursor:pointer}
+  .seg button{flex:1; padding:13px 4px; font-size:15px; font-weight:600; border-radius:12px;
+      border:1.5px solid var(--line); background:var(--card); color:var(--muted); cursor:pointer;
+      font-family:inherit}
   .seg button.on{background:var(--accent); border-color:var(--accent); color:var(--accent-ink)}
 
   label{display:block; font-size:12.5px; color:var(--muted); margin:10px 2px 4px; font-weight:600;
         text-transform:uppercase; letter-spacing:.4px}
-  input[type=number],input[type=date],input[type=text],input[type=password]{
+  input[type=number],input[type=date],input[type=text]{
       width:100%; font-size:18px; padding:12px; border:1.5px solid var(--line); border-radius:12px;
       background:var(--card); color:var(--ink); font-family:inherit}
   input:focus{outline:2px solid var(--accent); border-color:var(--accent)}
@@ -58,11 +59,37 @@
   .amount-row input{padding-left:30px}
 
   .btn{width:100%; padding:15px 0; font-size:17px; font-weight:700; border:none; border-radius:12px;
-      background:var(--accent); color:var(--accent-ink); cursor:pointer; margin-top:16px;
-      font-family:inherit}
+      background:var(--accent); color:var(--accent-ink); cursor:pointer; margin-top:16px; font-family:inherit}
   .btn:disabled{opacity:.5}
+  .btn.ghost{background:var(--card); color:var(--accent); border:1.5px solid var(--accent); margin:0}
   .hint{font-size:13.5px; color:var(--muted); text-align:center; margin-top:10px}
   .hint b{color:var(--ink)}
+
+  .hero{background:var(--accent); color:#fff; border-radius:var(--radius); padding:20px 16px 18px;
+      margin-bottom:12px; text-align:center}
+  .hero .k{font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:.7px; opacity:.85}
+  .hero .v{font-size:42px; font-weight:800; line-height:1.12; margin:4px 0 2px}
+  .hero .v.neg{color:#ffd9d4}
+  .hero .sub{font-size:12.5px; opacity:.9; line-height:1.45}
+  .tiles{display:flex; gap:10px; margin-bottom:12px}
+  .tile{flex:1; background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+      padding:12px 14px}
+  .tile .v{font-size:21px; font-weight:800; margin-top:2px}
+  .tile .k{font-size:12px; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.4px}
+  .tile .tsub{font-size:11px; color:var(--muted); margin-top:2px}
+  .tiles.three .tile{padding:10px 10px}
+  .tiles.three .tile .k{font-size:10.5px; letter-spacing:.3px}
+  .tiles.three .tile .v{font-size:17px}
+  .tilenote{font-size:11.5px; color:var(--muted); margin:2px 2px 12px; line-height:1.45}
+
+  .section-h{font-size:13px; font-weight:700; color:var(--muted); text-transform:uppercase;
+      letter-spacing:.5px; margin:4px 2px 8px}
+  .pnav{display:flex; align-items:center; justify-content:space-between; margin-bottom:12px}
+  .pnav button{border:1.5px solid var(--line); background:var(--card); border-radius:10px;
+      width:42px; height:38px; font-size:18px; color:var(--ink); cursor:pointer}
+  .pnav button:disabled{opacity:.35}
+  .pnav .m{font-weight:700; font-size:16.5px; text-align:center}
+  .pnav .m small{display:block; font-weight:500; font-size:12px; color:var(--muted)}
 
   .brow{margin:12px 0 2px}
   .brow .t{display:flex; justify-content:space-between; font-size:14.5px; margin-bottom:5px}
@@ -73,14 +100,6 @@
   .bar i.warn{background:var(--warn)} .bar i.over{background:var(--over)}
   .left{font-size:12.5px; margin-top:4px; color:var(--muted)}
   .left b.neg{color:var(--over)}
-  .section-h{font-size:13px; font-weight:700; color:var(--muted); text-transform:uppercase;
-      letter-spacing:.5px; margin:4px 2px 8px}
-  .month-nav{display:flex; align-items:center; justify-content:space-between; margin-bottom:12px}
-  .month-nav button{border:1.5px solid var(--line); background:var(--card); border-radius:10px;
-      width:42px; height:38px; font-size:18px; color:var(--ink); cursor:pointer}
-  .month-nav button:disabled{opacity:.35}
-  .month-nav .m{font-weight:700; font-size:16.5px; text-align:center}
-  .month-nav .m small{display:block; font-weight:500; font-size:12px; color:var(--muted)}
 
   .entry{display:flex; align-items:center; gap:10px; padding:10px 2px; border-top:1px solid var(--line)}
   .entry:first-child{border-top:none}
@@ -107,38 +126,12 @@
   .bill .amt{font-weight:700; font-size:15px}
   .bill.paid .amt{color:var(--muted)}
   .auto-b{font-size:10.5px; font-weight:700; letter-spacing:.4px; color:var(--accent);
-      border:1px solid var(--accent); border-radius:6px; padding:1px 5px; margin-left:6px;
-      vertical-align:2px}
+      border:1px solid var(--accent); border-radius:6px; padding:1px 5px; margin-left:6px; vertical-align:2px}
   .ptiles{display:flex; gap:8px}
   .ptile{flex:1; background:var(--bg); border-radius:10px; padding:9px 10px}
   .ptile .k{font-size:11px; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:.4px}
   .ptile .v{font-size:17px; font-weight:800; margin-top:1px}
-  .cashline{display:flex; justify-content:space-between; font-size:14px; margin-top:12px;
-      padding-top:10px; border-top:1px solid var(--line)}
-  .cashline b.neg{color:var(--over)} .cashline b.pos{color:var(--ok)}
 
-  .tiles{display:flex; gap:10px; margin-bottom:4px}
-  .tile{flex:1; background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
-      padding:12px 14px}
-  .tile .v{font-size:21px; font-weight:800; margin-top:2px}
-  .tile .k{font-size:12px; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.4px}
-  .tilenote{font-size:11.5px; color:var(--muted); margin:2px 2px 12px; line-height:1.45}
-  .grp{display:flex; justify-content:space-between; align-items:baseline; margin:6px 4px 8px;
-      font-size:13px; font-weight:700; color:var(--muted); text-transform:uppercase;
-      letter-spacing:.5px}
-  .grp span:last-child{font-size:14px; color:var(--ink); letter-spacing:0}
-
-  /* home */
-  .hero{background:var(--accent); color:#fff; border-radius:var(--radius); padding:20px 16px 18px;
-      margin-bottom:12px; text-align:center}
-  .hero .k{font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:.7px; opacity:.85}
-  .hero .v{font-size:42px; font-weight:800; line-height:1.12; margin:4px 0 2px; letter-spacing:-.5px}
-  .hero .v.neg{color:#ffd9d4}
-  .hero .sub{font-size:12.5px; opacity:.9; line-height:1.45}
-  .tile .tsub{font-size:11px; color:var(--muted); margin-top:2px}
-  .tiles.three .tile{padding:10px 10px}
-  .tiles.three .tile .k{font-size:10.5px; letter-spacing:.3px}
-  .tiles.three .tile .v{font-size:17px}
   .due{display:flex; align-items:center; gap:10px; padding:10px 2px; border-top:1px solid var(--line)}
   .due:first-child{border-top:none}
   .due .d{flex:none; width:52px; text-align:center; background:var(--bg); border-radius:8px;
@@ -147,21 +140,20 @@
   .due .what{flex:1; min-width:0; font-size:14.5px; font-weight:600}
   .due .amt{font-weight:700; font-size:15px}
   .due.today .d{background:#fdf2e3; color:#8a5209}
-  .glance{display:flex; justify-content:space-between; align-items:baseline; padding:7px 0;
-      font-size:14px}
+  .glance{display:flex; justify-content:space-between; align-items:baseline; padding:7px 0; font-size:14px}
   .glance + .glance{border-top:1px solid var(--line)}
   .glance b{font-size:15px}
 
-  /* goals */
+  .grp{display:flex; justify-content:space-between; align-items:baseline; margin:6px 4px 8px;
+      font-size:13px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.5px}
+  .grp span:last-child{font-size:14px; color:var(--ink); letter-spacing:0}
   .goal .gh{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:3px}
   .goal .gh .t{font-size:16px; font-weight:700}
   .goal .gh .n{font-size:19px; font-weight:800}
   .goal .why{font-size:12.5px; color:var(--muted); margin:0 0 10px}
   .goal .bar{height:14px; border-radius:7px}
-  .goal .ends{display:flex; justify-content:space-between; font-size:12px; color:var(--muted);
-      margin-top:6px}
-  .goal .need{font-size:13px; margin-top:10px; padding-top:9px; border-top:1px solid var(--line);
-      color:var(--muted)}
+  .goal .ends{display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-top:6px}
+  .goal .need{font-size:13px; margin-top:10px; padding-top:9px; border-top:1px solid var(--line); color:var(--muted)}
   .goal .need b{color:var(--ink)}
   .cc .head{display:flex; justify-content:space-between; align-items:baseline}
   .cc .head .nm{font-weight:700; font-size:16px}
@@ -197,13 +189,11 @@
       border-radius:50%; animation:sp 1s linear infinite}
   @keyframes sp{to{transform:rotate(360deg)}}
 
-  /* PIN gate */
   #gate{position:fixed; inset:0; background:var(--accent); z-index:50; display:flex;
-      flex-direction:column; align-items:center; justify-content:center; padding:24px;
-      color:#fff; text-align:center}
+      flex-direction:column; align-items:center; justify-content:center; padding:24px; color:#fff; text-align:center}
   #gate.hide{display:none}
   #gate .ico{width:78px; height:78px; margin-bottom:18px}
-  #gate h2{font-size:20px; margin:0 0 6px; font-weight:700}
+  #gate h2{font-size:20px; margin:0 0 6px}
   #gate p{font-size:14px; opacity:.85; margin:0 0 26px}
   .dots{display:flex; gap:14px; margin-bottom:30px}
   .dots i{width:15px; height:15px; border-radius:50%; border:2px solid rgba(255,255,255,.65)}
@@ -213,8 +203,7 @@
     40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
   .pad{display:grid; grid-template-columns:repeat(3,74px); gap:14px}
   .pad button{height:74px; border-radius:50%; border:1.5px solid rgba(255,255,255,.35);
-      background:rgba(255,255,255,.1); color:#fff; font-size:27px; font-weight:600; cursor:pointer;
-      font-family:inherit}
+      background:rgba(255,255,255,.1); color:#fff; font-size:27px; font-weight:600; cursor:pointer; font-family:inherit}
   .pad button.blank{border:none; background:none; cursor:default}
   .pad button.act{font-size:15px; font-weight:700}
   #gateMsg{margin-top:20px; font-size:13.5px; min-height:20px; opacity:.9}
@@ -222,7 +211,6 @@
 </head>
 <body>
 
-<!-- PIN GATE -->
 <div id="gate">
   <svg class="ico" viewBox="0 0 512 512" aria-hidden="true">
     <path d="M256 112 L400 232 M256 112 L112 232" fill="none" stroke="#fff" stroke-width="30"
@@ -253,20 +241,17 @@
   <!-- HOME -->
   <div class="view active" id="view-home">
     <div class="hero">
-      <div class="k">Safe to spend</div>
+      <div class="k" id="safeTitle">Safe to spend</div>
       <div class="v" id="safeAmt">–</div>
       <div class="sub" id="safeSub"></div>
     </div>
     <div class="tiles three">
-      <div class="tile"><div class="k">Food/House left</div>
-        <div class="v" id="foodLeft">–</div>
-        <div class="tsub" id="foodSub"></div></div>
-      <div class="tile"><div class="k" id="myBudgetWho">My allowance</div>
-        <div class="v" id="myBudget">–</div>
-        <div class="tsub" id="myBudgetSub"></div></div>
+      <div class="tile"><div class="k">Groceries left</div>
+        <div class="v" id="foodLeft">–</div><div class="tsub" id="foodSub"></div></div>
+      <div class="tile"><div class="k" id="myAllowWho">My allowance</div>
+        <div class="v" id="myAllow">–</div><div class="tsub" id="myAllowSub"></div></div>
       <div class="tile"><div class="k">Bills to pay</div>
-        <div class="v" id="billsLeft">–</div>
-        <div class="tsub" id="billsLeftSub"></div></div>
+        <div class="v" id="billsLeft">–</div><div class="tsub" id="billsLeftSub"></div></div>
     </div>
     <div class="card">
       <div class="section-h">Due in the next 7 days</div>
@@ -278,9 +263,9 @@
   <!-- ADD -->
   <div class="view" id="view-add">
     <div class="card">
-      <label>Who</label>
+      <label>Who is entering this</label>
       <div class="seg" id="segPerson"></div>
-      <label>Category</label>
+      <label>What kind of spending</label>
       <div class="seg" id="segCat"></div>
       <label>Amount</label>
       <div class="amount-row"><span class="dollar">$</span>
@@ -292,24 +277,25 @@
       <input id="note" type="text" placeholder="e.g. Publix, pharmacy">
       <button class="btn" id="save">Save expense</button>
       <div class="hint" id="addHint"></div>
+      <div class="hint" style="margin-top:6px">Bills and card payments don't go here —
+        check bills off on the Bills tab, log card payments on Goals.</div>
     </div>
   </div>
 
   <!-- BILLS -->
   <div class="view" id="view-bills">
-    <div class="month-nav">
+    <div class="pnav">
       <button id="pPrev">&#8249;</button>
       <span class="m" id="periodLabel"></span>
       <button id="pNext">&#8250;</button>
     </div>
     <div class="card" id="periodSummary"></div>
     <div class="card">
-      <div class="section-h">Bills &amp; set-asides — tap to mark paid</div>
+      <div class="section-h">Bills — tap to mark paid (syncs with the sheet)</div>
       <div id="billList"></div>
     </div>
     <div class="card">
-      <button class="btn" id="obToggle" style="background:var(--card); color:var(--accent);
-        border:1.5px solid var(--accent); margin:0">+ Add a one-off expense</button>
+      <button class="btn ghost" id="obToggle">+ Add a one-off expense</button>
       <div id="obForm" style="display:none">
         <label>What is it</label>
         <input id="obItem" type="text" placeholder="e.g. Car repair, vet, gift">
@@ -319,22 +305,21 @@
         <label>Due date</label>
         <input id="obDue" type="date">
         <button class="btn" id="obSave">Add to this pay period</button>
-        <div class="hint">Goes on the Bills sheet in your spreadsheet like any other bill —
-          it counts in the totals and you check it off when it's paid.</div>
+        <div class="hint">Lands on the Bills sheet like any other bill.</div>
       </div>
     </div>
   </div>
 
   <!-- BUDGET -->
   <div class="view" id="view-budget">
-    <div class="month-nav">
-      <button id="mPrev">&#8249;</button>
-      <span class="m" id="monthLabel"></span>
-      <button id="mNext">&#8250;</button>
+    <div class="pnav">
+      <button id="bPrev">&#8249;</button>
+      <span class="m" id="budgetLabel"></span>
+      <button id="bNext">&#8250;</button>
     </div>
     <div class="card" id="budgetBars"></div>
     <div class="card">
-      <div class="section-h">This month's entries</div>
+      <div class="section-h">Spending this pay period</div>
       <div id="entries"></div>
     </div>
   </div>
@@ -343,11 +328,10 @@
   <div class="view" id="view-goals">
     <div class="card" id="goalDebt"></div>
     <div class="card" id="goalRetire"></div>
-
     <div class="card">
       <div class="section-h">Monthly check-in</div>
       <div class="hint" style="text-align:left; margin:0 0 4px">
-        Update these once a month from Empower and your bank. Everything above recalculates.</div>
+        Update once a month from Empower and your bank. The goals above recalculate.</div>
       <label>401(a) balance</label>
       <div class="amount-row"><span class="dollar">$</span>
         <input id="ciA" type="number" inputmode="decimal" step="0.01" placeholder="0"></div>
@@ -363,7 +347,6 @@
       <button class="btn" id="ciSave">Save check-in</button>
       <div class="hint" id="ciWhen"></div>
     </div>
-
     <div class="section-h" style="margin-top:16px">What you owe</div>
     <div class="tiles">
       <div class="tile"><div class="k">Total owed</div><div class="v" id="totOwed">–</div></div>
@@ -372,29 +355,22 @@
     <div class="tilenote" id="owedNote"></div>
     <div id="cardList"></div>
     <div class="card" style="text-align:center">
-      <button class="btn" id="lockBtn" style="background:var(--card); color:var(--muted);
-        border:1.5px solid var(--line); margin:0">Lock app</button>
+      <button class="btn ghost" id="lockBtn" style="color:var(--muted); border-color:var(--line)">Lock app</button>
     </div>
   </div>
-
 </div>
 
 <nav>
   <button id="nav-home" class="on" data-v="home">
-    <svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>
-    Home</button>
+    <svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Home</button>
   <button id="nav-add" data-v="add">
-    <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-    Add</button>
+    <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button>
   <button id="nav-bills" data-v="bills">
-    <svg viewBox="0 0 24 24"><polyline points="4 7 6 9 9 5"/><line x1="12" y1="7" x2="20" y2="7"/><polyline points="4 15 6 17 9 13"/><line x1="12" y1="15" x2="20" y2="15"/></svg>
-    Bills</button>
+    <svg viewBox="0 0 24 24"><polyline points="4 7 6 9 9 5"/><line x1="12" y1="7" x2="20" y2="7"/><polyline points="4 15 6 17 9 13"/><line x1="12" y1="15" x2="20" y2="15"/></svg>Bills</button>
   <button id="nav-budget" data-v="budget">
-    <svg viewBox="0 0 24 24"><line x1="4" y1="20" x2="4" y2="10"/><line x1="10" y1="20" x2="10" y2="4"/><line x1="16" y1="20" x2="16" y2="14"/><line x1="22" y1="20" x2="22" y2="8"/></svg>
-    Budget</button>
+    <svg viewBox="0 0 24 24"><line x1="4" y1="20" x2="4" y2="10"/><line x1="10" y1="20" x2="10" y2="4"/><line x1="16" y1="20" x2="16" y2="14"/><line x1="22" y1="20" x2="22" y2="8"/></svg>Budget</button>
   <button id="nav-goals" data-v="goals">
-    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/></svg>
-    Goals</button>
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/></svg>Goals</button>
 </nav>
 
 <div id="toast"></div>
@@ -407,29 +383,24 @@
 
 var CFG = window.BUDGET_CONFIG || {};
 var PEOPLE = CFG.PEOPLE || ['Tim', 'Denice'];
-var CATS = CFG.CATEGORIES || ['Food/Household', 'Allowance'];
-var LS = {
-  pin: 'fb_pin', person: 'fb_person', cat: 'fb_cat',
-  state: 'fb_state', queue: 'fb_queue', stamp: 'fb_stamp'
-};
+var CATS = CFG.CATEGORIES || ['Household/Groceries', 'Allowance'];
+var LS = { pin: 'fb2_pin', person: 'fb2_person', cat: 'fb2_cat',
+           state: 'fb2_state', queue: 'fb2_queue', stamp: 'fb2_stamp' };
 
-var state = null;                       // last known server payload
-var queue = load(LS.queue, []);         // pending mutations
+var state = null;
+var queue = load(LS.queue, []);
 var pin = localStorage.getItem(LS.pin) || '';
-var person = localStorage.getItem(LS.person) || PEOPLE[1] || PEOPLE[0];
+var person = localStorage.getItem(LS.person) || PEOPLE[0];
+if (PEOPLE.indexOf(person) < 0) person = PEOPLE[0];
 var cat = localStorage.getItem(LS.cat) || CATS[0];
 if (CATS.indexOf(cat) < 0) cat = CATS[0];
-var month = todayStr().slice(0, 7);
-var curPeriod = null;
+var curPeriod = null;               // pay period being viewed (null = server picks today's)
 var syncing = false;
-var useJsonp = false;                   // flips to true if fetch/CORS fails once
+var useJsonp = false;
 
-// ---------- small helpers ----------
+// ---------- helpers ----------
 function $(id) { return document.getElementById(id); }
-function load(k, dflt) {
-  try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? dflt : v; }
-  catch (e) { return dflt; }
-}
+function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
 function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 function pad(n) { return (n < 10 ? '0' : '') + n; }
 function todayStr() {
@@ -438,120 +409,93 @@ function todayStr() {
 }
 function fmt(n) {
   var neg = n < 0; n = Math.abs(Number(n) || 0);
-  var s = '$' + n.toLocaleString('en-US',
-    { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+  var s = '$' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
   return neg ? '-' + s : s;
 }
-// Projections and balances read better without cents.
 function fmt0(n) { return fmt(Math.round(Number(n) || 0)); }
-
-function niceMonth(iso) {
-  if (!iso) return '';
-  var p = String(iso).split('-');
-  if (p.length < 2) return String(iso);
-  return new Date(+p[0], +p[1] - 1, 1)
-    .toLocaleString('en-US', { month: 'short', year: 'numeric' });
-}
-
-function monthName(m) {
-  var p = m.split('-');
-  return new Date(+p[0], +p[1] - 1, 1).toLocaleString('en-US', { month: 'long', year: 'numeric' });
-}
 function esc(s) {
   return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
     .replace(/>/g, '&gt;').replace(/'/g, '&#39;').replace(/"/g, '&quot;');
 }
-function uuid() {
-  return 'x-' + Date.now().toString(36) + '-' +
-    Math.random().toString(36).slice(2, 10);
-}
+function uuid() { return 'x-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10); }
 function toast(msg) {
   var t = $('toast'); t.textContent = msg; t.style.opacity = 1;
-  clearTimeout(toast._t);
-  toast._t = setTimeout(function () { t.style.opacity = 0; }, 2400);
+  clearTimeout(toast._t); toast._t = setTimeout(function () { t.style.opacity = 0; }, 2400);
 }
 function busy(on) { $('busy').classList.toggle('on', on); }
+function dayLabel(iso) {
+  var p = String(iso).split('-');
+  return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleString('en-US', { month: 'short', day: 'numeric' });
+}
+function niceMonth(iso) {
+  if (!iso) return '';
+  var p = String(iso).split('-');
+  return new Date(+p[0], +p[1] - 1, 1).toLocaleString('en-US', { month: 'short', year: 'numeric' });
+}
 
-// ---------- transport ----------
+// ---------- transport (GET + JSONP fallback) ----------
 var jsonpN = 0;
 function jsonp(url) {
   return new Promise(function (resolve, reject) {
-    var cb = 'fbcb' + (++jsonpN);
-    var s = document.createElement('script');
-    var done = false;
+    var cb = 'fbcb' + (++jsonpN), s = document.createElement('script'), done = false;
     var timer = setTimeout(function () { finish(null, new Error('Timed out')); }, 25000);
     function finish(data, err) {
-      if (done) return;
-      done = true;
-      clearTimeout(timer);
+      if (done) return; done = true; clearTimeout(timer);
       try { delete window[cb]; } catch (e) { window[cb] = undefined; }
       if (s.parentNode) s.parentNode.removeChild(s);
       err ? reject(err) : resolve(data);
     }
-    window[cb] = function (data) { finish(data, null); };
+    window[cb] = function (d) { finish(d, null); };
     s.onerror = function () { finish(null, new Error('Network')); };
     s.src = url + (url.indexOf('?') < 0 ? '?' : '&') + 'callback=' + cb;
     document.head.appendChild(s);
   });
 }
-
 function buildUrl(params) {
-  var base = CFG.API_URL || '';
   var q = ['pin=' + encodeURIComponent(params.pin != null ? params.pin : pin)];
   for (var k in params) {
     if (k === 'pin' || params[k] == null || params[k] === '') continue;
     q.push(encodeURIComponent(k) + '=' + encodeURIComponent(params[k]));
   }
-  return base + (base.indexOf('?') < 0 ? '?' : '&') + q.join('&');
+  return CFG.API_URL + (CFG.API_URL.indexOf('?') < 0 ? '?' : '&') + q.join('&');
 }
-
-// Resolves with the payload's .data, rejects with an Error carrying .code
 function api(params) {
-  var url = buildUrl(params);
   if (!CFG.API_URL || CFG.API_URL.indexOf('PASTE') === 0) {
     return Promise.reject(mkErr('Set API_URL in config.js', 'NO_CONFIG'));
   }
+  var url = buildUrl(params);
   var attempt = useJsonp ? jsonp(url) :
     fetch(url, { method: 'GET', redirect: 'follow' })
       .then(function (r) { return r.json(); })
       .catch(function () { useJsonp = true; return jsonp(url); });
-
   return attempt.then(function (payload) {
     if (!payload || typeof payload !== 'object') throw mkErr('Bad response', 'BAD');
     if (!payload.ok) throw mkErr(payload.error === 'BAD_PIN' ? 'Wrong PIN' : payload.error,
                                  payload.error || 'ERR');
     return payload.data;
-  }, function () {
-    throw mkErr('No connection', 'OFFLINE');
-  });
+  }, function () { throw mkErr('No connection', 'OFFLINE'); });
 }
-function mkErr(msg, code) { var e = new Error(msg); e.code = code; return e; }
+function mkErr(m, c) { var e = new Error(m); e.code = c; return e; }
 
 // ---------- offline queue ----------
 function enqueue(params, describe) {
   queue.push({ params: params, at: Date.now(), describe: describe });
-  store(LS.queue, queue);
-  renderBanners();
+  store(LS.queue, queue); renderBanners();
 }
-
 function flush() {
   if (syncing || !queue.length || !navigator.onLine) return Promise.resolve();
   syncing = true; renderBanners();
   var next = function () {
     if (!queue.length) return Promise.resolve();
-    var job = queue[0];
-    return api(job.params).then(function (data) {
-      queue.shift(); store(LS.queue, queue);
-      setState(data);
-      return next();
+    return api(queue[0].params).then(function (d) {
+      queue.shift(); store(LS.queue, queue); setState(d); return next();
     });
   };
-  return next().then(function () {
-    syncing = false; renderBanners(); render();
-  }).catch(function (e) {
-    syncing = false; renderBanners();
-    if (e.code === 'BAD_PIN') { lock('PIN no longer valid'); }
-  });
+  return next().then(function () { syncing = false; renderBanners(); render(); })
+    .catch(function (e) {
+      syncing = false; renderBanners();
+      if (e.code === 'BAD_PIN') lock('PIN no longer valid');
+    });
 }
 
 // ---------- state ----------
@@ -559,26 +503,20 @@ function setState(d) {
   if (!d) return;
   state = d;
   if (d.period) curPeriod = d.period.name;
-  store(LS.state, d);
-  store(LS.stamp, Date.now());
+  store(LS.state, d); store(LS.stamp, Date.now());
 }
-
 function refresh(opts) {
   opts = opts || {};
   if (!navigator.onLine) { renderBanners(); render(); return Promise.resolve(); }
   if (opts.spin !== false) busy(true);
-  return flush().then(function () {
-    return api({ action: 'status', month: month, period: curPeriod });
-  }).then(function (d) {
-    setState(d); busy(false); renderBanners(); render();
-  }).catch(function (e) {
-    busy(false); renderBanners(); render();
-    if (e.code === 'BAD_PIN') lock('Wrong PIN');
-    else if (e.code === 'NO_CONFIG') toast('Set API_URL in config.js');
-  });
+  return flush().then(function () { return api({ action: 'status', period: curPeriod }); })
+    .then(function (d) { setState(d); busy(false); renderBanners(); render(); })
+    .catch(function (e) {
+      busy(false); renderBanners(); render();
+      if (e.code === 'BAD_PIN') lock('Wrong PIN');
+      else if (e.code === 'NO_CONFIG') toast('Set API_URL in config.js');
+    });
 }
-
-// Mutations: apply locally right away, send now or queue for later.
 function mutate(params, describe, localApply) {
   if (localApply) localApply();
   render();
@@ -594,8 +532,7 @@ function mutate(params, describe, localApply) {
   }).catch(function (e) {
     busy(false);
     if (e.code === 'BAD_PIN') { lock('Wrong PIN'); return; }
-    enqueue(params, describe);
-    renderBanners();
+    enqueue(params, describe); renderBanners();
     toast('No connection — saved to sync later');
   });
 }
@@ -612,9 +549,8 @@ function buildPad() {
   $('pad').addEventListener('click', function (ev) {
     var b = ev.target.closest('button[data-k]');
     if (!b) return;
-    var k = b.dataset.k;
-    if (k === 'del') typed = typed.slice(0, -1);
-    else if (typed.length < 4) typed += k;
+    if (b.dataset.k === 'del') typed = typed.slice(0, -1);
+    else if (typed.length < 4) typed += b.dataset.k;
     drawDots();
     if (typed.length === 4) tryPin(typed);
   });
@@ -626,14 +562,12 @@ function drawDots() {
 function tryPin(v) {
   $('gateMsg').textContent = 'Checking…';
   if (!navigator.onLine) {
-    // Offline: accept if it matches the PIN this device already proved once.
-    if (pin && v === pin) { unlock(); }
-    else { badPin('Need a connection to check a new PIN'); }
+    if (pin && v === pin) unlock();
+    else badPin('Need a connection to check a new PIN');
     return;
   }
   api({ action: 'ping', pin: v }).then(function () {
-    pin = v; localStorage.setItem(LS.pin, v);
-    unlock();
+    pin = v; localStorage.setItem(LS.pin, v); unlock();
   }).catch(function (e) {
     badPin(e.code === 'BAD_PIN' ? 'Wrong PIN — try again' :
            e.code === 'NO_CONFIG' ? 'Set API_URL in config.js' : 'No connection');
@@ -646,10 +580,8 @@ function badPin(msg) {
   typed = ''; drawDots();
 }
 function unlock() {
-  $('gateMsg').textContent = '';
-  typed = ''; drawDots();
-  $('gate').classList.add('hide');
-  refresh();
+  $('gateMsg').textContent = ''; typed = ''; drawDots();
+  $('gate').classList.add('hide'); refresh();
 }
 function lock(msg) {
   pin = ''; localStorage.removeItem(LS.pin);
@@ -658,7 +590,7 @@ function lock(msg) {
   $('gateMsg').textContent = msg || '';
 }
 
-// ---------- view switching ----------
+// ---------- navigation ----------
 function show(v) {
   ['home', 'add', 'bills', 'budget', 'goals'].forEach(function (x) {
     $('view-' + x).classList.toggle('active', x === v);
@@ -666,84 +598,33 @@ function show(v) {
   });
   window.scrollTo(0, 0);
 }
-
-// ---------- rendering ----------
-function renderBanners() {
-  var off = !navigator.onLine;
-  $('bannerOff').classList.toggle('show', off);
-  var n = queue.length;
-  $('bannerSync').classList.toggle('show', n > 0);
-  if (n) {
-    $('syncText').textContent = syncing ? 'Syncing ' + n + ' change' + (n > 1 ? 's' : '') + '…'
-      : n + ' change' + (n > 1 ? 's' : '') + ' waiting to sync';
-  }
-  var stamp = load(LS.stamp, 0);
-  if (off && stamp) {
-    $('offText').textContent = 'Offline — last updated ' +
-      new Date(stamp).toLocaleString('en-US',
-        { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
-  } else {
-    $('offText').textContent = 'Offline — showing last saved view';
-  }
-}
-
-// An expense accrues to the spender's own row for that category if one exists,
-// otherwise to the shared Household row. Mirrors the backend exactly.
-function budgetFor(who, category) {
-  var fallback = null;
-  for (var i = 0; i < state.budgets.length; i++) {
-    var b = state.budgets[i];
-    if (b.category !== category) continue;
-    if (b.person === who) return b;
-    if (b.person === 'Household') fallback = b;
-  }
-  return fallback;
-}
-
-function addHint() {
-  var h = $('addHint');
-  if (!state) { h.textContent = ''; return; }
-  var b = budgetFor(person, cat);
-  if (!b) { h.textContent = ''; return; }
-  var label = b.person === 'Household' ? 'Shared ' + esc(cat) : esc(person) + "'s " + esc(cat);
-  h.innerHTML = label + ': <b>' + fmt(b.budget - b.spent) +
-    '</b> left of ' + fmt(b.budget) + ' this month';
-}
-
-function render() {
-  $('monthLabel').textContent = monthName(month);
-  if (!state) return;
-  addHint(); renderHome(); renderPeriod(); renderBudgets(); renderCards(); renderGoals();
+function shiftPeriod(dir) {
+  if (!state || !state.periods.length) return;
+  var i = state.periods.indexOf(curPeriod) + dir;
+  if (i < 0 || i >= state.periods.length) return;
+  curPeriod = state.periods[i];
+  refresh();
 }
 
 // ---------- projections ----------
-// Settings arrive as strings from the sheet; treat blanks as zero.
-function setting(key, dflt) {
+function setting(key, d) {
   var v = state && state.settings ? state.settings[key] : undefined;
-  if (v === undefined || v === null || v === '') return dflt;
-  return v;
+  return (v === undefined || v === null || v === '') ? d : v;
 }
-function num(key, dflt) {
+function num(key, d) {
   var n = parseFloat(setting(key, ''));
-  return isNaN(n) ? (dflt || 0) : n;
+  return isNaN(n) ? (d || 0) : n;
 }
-
-// Avalanche simulation: pay every minimum, throw the rest at the highest APR.
-// Mirrors the engine in the Excel workbook.
 function projectDebtFree() {
   var debts = (state.cards || []).filter(function (c) { return c.known && c.balance > 0; })
-    .map(function (c) {
-      return { name: c.name, bal: c.balance, apr: c.apr || 0, pay: c.payment || 0 };
-    })
+    .map(function (c) { return { bal: c.balance, apr: c.apr || 0, pay: c.payment || 0 }; })
     .sort(function (a, b) { return b.apr - a.apr; });
   if (!debts.length) return { months: 0, total: 0, interest: 0, done: true };
-
   var budget = num('debt_monthly', 0);
   var minSum = debts.reduce(function (t, d) { return t + d.pay; }, 0);
-  if (budget < minSum) budget = minSum;              // never pay less than the minimums
+  if (budget < minSum) budget = minSum;
   var total = debts.reduce(function (t, d) { return t + d.bal; }, 0);
   if (budget <= 0) return { months: -1, total: total, interest: 0, done: false };
-
   var interest = 0;
   for (var m = 1; m <= 600; m++) {
     var pool = budget, i;
@@ -751,8 +632,7 @@ function projectDebtFree() {
       var d = debts[i];
       if (d.bal <= 0) continue;
       var int_ = d.bal * (d.apr / 12);
-      interest += int_;
-      d.bal += int_;
+      interest += int_; d.bal += int_;
       var pay = Math.min(d.bal, d.pay, pool);
       d.bal -= pay; pool -= pay;
     }
@@ -761,192 +641,149 @@ function projectDebtFree() {
       var extra = Math.min(debts[i].bal, pool);
       debts[i].bal -= extra; pool -= extra;
     }
-    var rem = debts.reduce(function (t, d) { return t + Math.max(0, d.bal); }, 0);
-    if (rem < 0.01) return { months: m, total: total, interest: interest, done: false };
+    if (debts.reduce(function (t, d) { return t + Math.max(0, d.bal); }, 0) < 0.01) {
+      return { months: m, total: total, interest: interest, done: false };
+    }
   }
   return { months: -1, total: total, interest: interest, done: false };
 }
-
 function monthsUntil(iso) {
   if (!iso) return 0;
   var p = String(iso).split('-');
-  var t = new Date(+p[0], +p[1] - 1, +p[2] || 1);
-  var n = new Date();
+  var t = new Date(+p[0], +p[1] - 1, +p[2] || 1), n = new Date();
   return Math.max(0, (t.getFullYear() - n.getFullYear()) * 12 + (t.getMonth() - n.getMonth()));
 }
-
-// Future value of what is invested now plus what keeps going in.
 function projectRetirement() {
   var now = num('balance_401a', 0) + num('balance_457', 0);
   var perYear = num('annual_contribution', 0);
   var r = num('return_rate', 0.06);
   var m = monthsUntil(setting('retire_date', ''));
-  var yrs = m / 12;
-  var grown = now * Math.pow(1 + r, yrs);
-  // contributions paid monthly, credited through to the retirement date
+  var grown = now * Math.pow(1 + r, m / 12);
   var added = 0;
   if (perYear > 0 && m > 0) {
     var rm = Math.pow(1 + r, 1 / 12) - 1;
     added = (perYear / 12) * (Math.pow(1 + rm, m) - 1) / (rm || 1);
   }
   var projected = grown + added;
-  var target = num('retirement_target', 0) || projected;
-  return { now: now, projected: projected, target: target, months: m, years: yrs,
+  return { now: now, projected: projected, months: m,
+           target: num('retirement_target', 0) || projected,
            swrMonthly: projected * 0.04 / 12 };
 }
+function monthLabelFrom(months) {
+  var d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + months);
+  return d.toLocaleString('en-US', { month: 'short', year: 'numeric' });
+}
+// Own envelope first, else the Shared one. Mirrors the backend.
+function budgetFor(who, category) {
+  var fb = null;
+  for (var i = 0; i < state.budgets.length; i++) {
+    var b = state.budgets[i];
+    if (b.category !== category) continue;
+    if (b.owner === who) return b;
+    if (b.owner === 'Shared') fb = b;
+  }
+  return fb;
+}
 
-// ---------- home ----------
+// ---------- rendering ----------
+function renderBanners() {
+  var off = !navigator.onLine;
+  $('bannerOff').classList.toggle('show', off);
+  var n = queue.length;
+  $('bannerSync').classList.toggle('show', n > 0);
+  if (n) $('syncText').textContent = syncing ? 'Syncing ' + n + ' change' + (n > 1 ? 's' : '') + '…'
+    : n + ' change' + (n > 1 ? 's' : '') + ' waiting to sync';
+  var stamp = load(LS.stamp, 0);
+  if (off && stamp) {
+    $('offText').textContent = 'Offline — last updated ' + new Date(stamp)
+      .toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  }
+}
+
+function render() {
+  if (!state) return;
+  addHint(); renderHome(); renderBills(); renderBudget(); renderGoals();
+}
+
+function addHint() {
+  var h = $('addHint');
+  if (!state) { h.textContent = ''; return; }
+  var b = budgetFor(person, cat);
+  if (!b) { h.textContent = ''; return; }
+  var label = b.owner === 'Shared' ? 'Shared ' + esc(b.category) : esc(b.owner) + "'s " + esc(b.category);
+  h.innerHTML = label + ': <b>' + fmt(b.budget - b.spent) + '</b> left of ' +
+    fmt(b.budget) + ' this pay period';
+}
+
+function periodHeading(el) {
+  var p = state.period;
+  el.innerHTML = esc(p.name) + '<small>' + dayLabel(p.start) + ' – ' + dayLabel(p.end) +
+    (p.pension ? ' · salary + pension' : ' · salary') + '</small>';
+}
+
 function renderHome() {
   var p = state.period;
+  $('safeTitle').textContent = 'Safe to spend · ' + p.name;
+  $('safeAmt').textContent = fmt0(p.safe);
+  $('safeAmt').classList.toggle('neg', p.safe < 0);
+  $('safeSub').textContent = 'Income ' + fmt0(p.income) + ' − bills ' + fmt0(p.billsTotal) +
+    ' − envelopes ' + fmt0(p.envTotal) +
+    (p.overspend > 0 ? ' − ' + fmt0(p.overspend) + ' over budget' : '');
 
-  // Safe to spend: what's left of this period's income once every bill and
-  // set-aside is accounted for, less anything already over budget.
-  var overspend = 0;
-  state.budgets.forEach(function (b) { overspend += Math.max(0, b.spent - b.budget); });
-  var safe = p ? p.cashLeft - overspend : 0;
-  var el = $('safeAmt');
-  el.textContent = p ? fmt0(safe) : '–';
-  el.classList.toggle('neg', safe < 0);
-  $('safeSub').textContent = p
-    ? 'After all ' + fmt0(p.budgeted) + ' of bills and set-asides for ' + p.name +
-      (overspend > 0 ? ', and ' + fmt0(overspend) + ' over budget' : '')
-    : '';
-
-  // shared Food/Household pot
   var food = null;
-  state.budgets.forEach(function (b) { if (b.person === 'Household') food = food || b; });
+  state.budgets.forEach(function (b) { if (b.owner === 'Shared') food = food || b; });
   $('foodLeft').textContent = food ? fmt0(food.budget - food.spent) : '–';
   $('foodLeft').style.color = food && food.spent > food.budget ? 'var(--over)' : '';
   $('foodSub').textContent = food ? 'of ' + fmt0(food.budget) : '';
 
-  // the logged-in person's own allowance
-  var mine = state.budgets.filter(function (b) { return b.person === person; });
-  var mineLeft = 0, mineTotal = 0;
-  mine.forEach(function (b) { mineLeft += b.budget - b.spent; mineTotal += b.budget; });
-  $('myBudgetWho').textContent = person + "'s allowance";
-  $('myBudget').textContent = mine.length ? fmt0(mineLeft) : '–';
-  $('myBudget').style.color = mineLeft < 0 ? 'var(--over)' : '';
-  $('myBudgetSub').textContent = mine.length ? 'of ' + fmt0(mineTotal) : '';
+  var mine = state.budgets.filter(function (b) { return b.owner === person; });
+  var mLeft = 0, mTot = 0;
+  mine.forEach(function (b) { mLeft += b.budget - b.spent; mTot += b.budget; });
+  $('myAllowWho').textContent = person + "'s allowance";
+  $('myAllow').textContent = mine.length ? fmt0(mLeft) : '–';
+  $('myAllow').style.color = mLeft < 0 ? 'var(--over)' : '';
+  $('myAllowSub').textContent = mine.length ? 'of ' + fmt0(mTot) : '';
 
-  var unpaid = p ? p.bills.filter(function (b) { return !b.paid; }) : [];
-  $('billsLeft').textContent = p ? fmt0(p.left) : '–';
-  $('billsLeftSub').textContent = p
-    ? unpaid.length + ' of ' + p.bills.length + ' still to pay' : '';
+  var unpaid = p.bills.filter(function (b) { return !b.paid; });
+  $('billsLeft').textContent = fmt0(p.billsLeft);
+  $('billsLeftSub').textContent = unpaid.length + ' of ' + p.bills.length + ' to pay';
 
-  // next 7 days
   var today = todayStr();
   var horizon = new Date(); horizon.setDate(horizon.getDate() + 7);
   var hIso = horizon.getFullYear() + '-' + pad(horizon.getMonth() + 1) + '-' + pad(horizon.getDate());
-  var soon = unpaid.filter(function (b) {
-    return b.dueISO && b.dueISO <= hIso;
-  }).sort(function (a, b) { return a.dueISO < b.dueISO ? -1 : 1; });
-
+  var soon = unpaid.filter(function (b) { return b.dueISO && b.dueISO <= hIso; });
   $('dueSoon').innerHTML = soon.length ? soon.map(function (b) {
     var d = b.dueISO.split('-');
     var dt = new Date(+d[0], +d[1] - 1, +d[2]);
-    var late = b.dueISO < today;
     return '<div class="due' + (b.dueISO <= today ? ' today' : '') + '">' +
-      '<span class="d">' + dt.toLocaleString('en-US', { month: 'short' }) +
-      '<b>' + dt.getDate() + '</b></span>' +
-      '<span class="what">' + esc(b.item) +
-      (b.auto ? '<span class="auto-b">AUTO</span>' : '') +
-      (late ? '<div class="n" style="color:var(--over);font-size:12px;font-weight:600">overdue</div>' : '') +
+      '<span class="d">' + dt.toLocaleString('en-US', { month: 'short' }) + '<b>' + dt.getDate() + '</b></span>' +
+      '<span class="what">' + esc(b.item) + (b.auto ? '<span class="auto-b">AUTO</span>' : '') +
+      (b.dueISO < today ? '<div style="color:var(--over);font-size:12px;font-weight:600">overdue</div>' : '') +
       '</span><span class="amt">' + fmt(b.amount) + '</span></div>';
   }).join('') : '<div class="hint" style="margin:6px 0">Nothing due in the next 7 days.</div>';
 
-  // goal glance
-  var d = projectDebtFree(), rt = projectRetirement();
-  var g = '<div class="section-h">Where you are headed</div>';
-  g += '<div class="glance"><span>Debt free</span><b>' +
-    (d.done ? 'Done' : d.months > 0 ? esc(monthLabelFrom(d.months)) : 'add balances') + '</b></div>';
-  g += '<div class="glance"><span>Retirement at 68</span><b>' +
+  var d2 = projectDebtFree(), rt = projectRetirement();
+  $('goalGlance').innerHTML = '<div class="section-h">Where you are headed</div>' +
+    '<div class="glance"><span>Debt free</span><b>' +
+    (d2.done ? 'Done' : d2.months > 0 ? esc(monthLabelFrom(d2.months)) : 'add balances') + '</b></div>' +
+    '<div class="glance"><span>Retirement at 68</span><b>' +
     (rt.projected > 0 ? fmt0(rt.projected) : 'add balances') + '</b></div>';
-  $('goalGlance').innerHTML = g;
 }
 
-function monthLabelFrom(months) {
-  var d = new Date();
-  d.setDate(1);
-  d.setMonth(d.getMonth() + months);
-  return d.toLocaleString('en-US', { month: 'short', year: 'numeric' });
-}
-
-// ---------- goals ----------
-function renderGoals() {
-  var d = projectDebtFree();
-  var paid = 0;
-  state.cards.forEach(function (c) {
-    if (c.known && c.start > 0) paid += Math.max(0, c.start - c.balance);
-    else if (!c.known) paid += c.paidLogged;
-  });
-  var startTotal = d.total + paid;
-  var pctPaid = startTotal > 0 ? Math.min(100, paid / startTotal * 100) : 0;
-  var h = '<div class="goal">' +
-    '<div class="gh"><span class="t">Debt free</span><span class="n">' +
-    (d.done ? 'Done' : d.months > 0 ? esc(monthLabelFrom(d.months)) : '—') + '</span></div>' +
-    '<div class="why">' + (d.months > 0
-      ? fmt0(d.total) + ' left at ' + fmt0(num('debt_monthly', 0)) + '/mo · about ' +
-        fmt0(d.interest) + ' of interest to get there'
-      : d.done ? 'Every balance you track is clear.'
-               : 'Add balances on the cards and loans below to see a date.') + '</div>' +
-    '<div class="bar"><i style="width:' + pctPaid + '%"></i></div>' +
-    '<div class="ends"><span>' + fmt0(paid) + ' paid off</span><span>' +
-    fmt0(d.total) + ' to go</span></div>';
-  if (d.months > 0) {
-    h += '<div class="need">At <b>' + fmt0(num('debt_monthly', 0)) + '</b> a month, that is <b>' +
-      d.months + ' more ' + (d.months === 1 ? 'month' : 'months') + '</b>.</div>';
-  }
-  h += '</div>';
-  $('goalDebt').innerHTML = h;
-
-  var rt = projectRetirement();
-  var pct = rt.target > 0 ? Math.min(100, rt.now / rt.target * 100) : 0;
-  var yrs = Math.floor(rt.months / 12), mos = rt.months % 12;
-  var when = yrs > 0 ? yrs + 'y ' + mos + 'm' : mos + ' months';
-  var need = rt.projected > 0
-    ? 'Projected to be worth <b>' + fmt0(rt.projected) + '</b> by then — about <b>' +
-      fmt0(rt.swrMonthly) + '/mo</b> at a 4% withdrawal, on top of ' +
-      fmt0(num('ss_at_68', 0) + num('pension_monthly', 0)) + '/mo from Social Security and pensions.'
-    : 'Enter your balances in the check-in below and this fills in.';
-  $('goalRetire').innerHTML = '<div class="goal">' +
-    '<div class="gh"><span class="t">Retirement at 68</span><span class="n">' +
-    (rt.now > 0 ? fmt0(rt.now) : '—') + '</span></div>' +
-    '<div class="why">Saved now, against a projected ' +
-    (rt.projected > 0 ? fmt0(rt.projected) : '—') + ' at retirement · ' + when + ' to go</div>' +
-    '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
-    '<div class="ends"><span>' + Math.round(pct) + '% of the way</span><span>' +
-    esc(niceMonth(setting('retire_date', ''))) + '</span></div>' +
-    '<div class="need">' + need + '</div></div>';
-
-  // prefill the check-in with whatever is stored
-  if (document.activeElement !== $('ciA')) $('ciA').value = setting('balance_401a', '');
-  if (document.activeElement !== $('ci457')) $('ci457').value = setting('balance_457', '');
-  if (document.activeElement !== $('ciSav')) $('ciSav').value = setting('other_savings', '');
-  if (document.activeElement !== $('ciCon')) $('ciCon').value = setting('annual_contribution', '');
-  $('ciWhen').textContent = setting('checkin_date', '')
-    ? 'Last check-in ' + setting('checkin_date', '') : 'No check-in saved yet.';
-}
-
-function renderPeriod() {
-  var p = state.period, lbl = $('periodLabel');
-  if (!p) { lbl.textContent = '—'; $('periodSummary').innerHTML = ''; $('billList').innerHTML = ''; return; }
-  lbl.innerHTML = esc(p.name) + '<small>' + esc(p.label) +
-    (p.pension ? ' · salary + pension' : ' · salary') + '</small>';
+function renderBills() {
+  var p = state.period;
+  periodHeading($('periodLabel'));
   var idx = state.periods.indexOf(p.name);
   $('pPrev').disabled = idx <= 0;
   $('pNext').disabled = idx < 0 || idx >= state.periods.length - 1;
 
   $('periodSummary').innerHTML =
     '<div class="ptiles">' +
-      '<div class="ptile"><div class="k">Budgeted</div><div class="v">' + fmt(p.budgeted) + '</div></div>' +
-      '<div class="ptile"><div class="k">Paid</div><div class="v" style="color:var(--ok)">' + fmt(p.paid) + '</div></div>' +
-      '<div class="ptile"><div class="k">Left to pay</div><div class="v" style="color:' +
-        (p.left > 0 ? 'var(--warn)' : 'var(--ok)') + '">' + fmt(p.left) + '</div></div>' +
-    '</div>' +
-    '<div class="cashline"><span>Income this period</span><b>' + fmt(p.income) + '</b></div>' +
-    '<div class="cashline" style="border:none; margin-top:6px; padding-top:0">' +
-      '<span>Budgeted funds balance</span><b class="' + (p.cashLeft < 0 ? 'neg' : 'pos') + '">' +
-      fmt(p.cashLeft) + '</b></div>';
+      '<div class="ptile"><div class="k">Bills</div><div class="v">' + fmt0(p.billsTotal) + '</div></div>' +
+      '<div class="ptile"><div class="k">Paid</div><div class="v" style="color:var(--ok)">' + fmt0(p.billsPaid) + '</div></div>' +
+      '<div class="ptile"><div class="k">Left</div><div class="v" style="color:' +
+        (p.billsLeft > 0 ? 'var(--warn)' : 'var(--ok)') + '">' + fmt0(p.billsLeft) + '</div></div>' +
+    '</div>';
 
   $('billList').innerHTML = p.bills.map(function (b) {
     return '<div class="bill' + (b.paid ? ' paid' : '') + '">' +
@@ -956,16 +793,22 @@ function renderPeriod() {
         (b.auto ? '<span class="auto-b">AUTO</span>' : '') + '</div>' +
       '<div class="n">Due ' + esc(b.due) + '</div></div>' +
       '<span class="amt">' + fmt(b.amount) + '</span></div>';
-  }).join('') || '<div class="hint">No bills in this period.</div>';
+  }).join('') || '<div class="hint">No bills in this pay period.</div>';
 }
 
-function renderBudgets() {
+function renderBudget() {
+  periodHeading($('budgetLabel'));
+  var idx = state.periods.indexOf(state.period.name);
+  $('bPrev').disabled = idx <= 0;
+  $('bNext').disabled = idx < 0 || idx >= state.periods.length - 1;
+
   var html = '';
-  var sections = ['Household'].concat(PEOPLE.slice().reverse());
-  sections.forEach(function (who) {
-    var rows = state.budgets.filter(function (b) { return b.person === who; });
+  var sections = [{ owner: 'Shared', label: 'Shared' }];
+  PEOPLE.forEach(function (p2) { sections.push({ owner: p2, label: p2 }); });
+  sections.forEach(function (sec) {
+    var rows = state.budgets.filter(function (b) { return b.owner === sec.owner; });
     if (!rows.length) return;
-    html += '<div class="section-h">' + (who === 'Household' ? 'Shared' : esc(who)) + '</div>';
+    html += '<div class="section-h">' + esc(sec.label) + '</div>';
     rows.forEach(function (b) {
       var pct = b.budget ? Math.min(b.spent / b.budget * 100, 100) : 0;
       var cls = b.spent > b.budget ? 'over' : (b.spent > b.budget * 0.8 ? 'warn' : '');
@@ -976,106 +819,131 @@ function renderBudgets() {
         '<div class="left"><b class="' + (left < 0 ? 'neg' : '') + '">' + fmt(left) + '</b> left</div></div>';
     });
   });
-  var totB = 0, totS = 0;
-  state.budgets.forEach(function (b) { totB += b.budget; totS += b.spent; });
+  var tB = 0, tS = 0;
+  state.budgets.forEach(function (b) { tB += b.budget; tS += b.spent; });
   html += '<div class="brow" style="border-top:1px solid var(--line); padding-top:10px">' +
     '<div class="t"><span class="who">Everything together</span><span class="amt">' +
-    fmt(totS) + ' of ' + fmt(totB) + '</span></div>' +
-    '<div class="left"><b class="' + (totB - totS < 0 ? 'neg' : '') + '">' + fmt(totB - totS) +
-    '</b> left this month</div></div>';
+    fmt(tS) + ' of ' + fmt(tB) + '</span></div>' +
+    '<div class="left"><b class="' + (tB - tS < 0 ? 'neg' : '') + '">' + fmt(tB - tS) +
+    '</b> left this pay period</div></div>';
   $('budgetBars').innerHTML = html;
 
-  var eh = state.entries.map(function (e) {
-    var p = e.date.split('-');
-    var dLbl = new Date(+p[0], +p[1] - 1, +p[2])
-      .toLocaleString('en-US', { month: 'short', day: 'numeric' });
+  $('entries').innerHTML = state.entries.map(function (e) {
     var pi = PEOPLE.indexOf(e.person); if (pi < 0) pi = 0;
     return '<div class="entry' + (e._pending ? ' pending' : '') + '">' +
       '<span class="badge p' + pi + '">' + esc(e.person) + '</span>' +
-      '<div class="what"><div class="c">' + esc(e.category) + ' · ' + dLbl +
+      '<div class="what"><div class="c">' + esc(e.category) + ' · ' + dayLabel(e.date) +
       (e._pending ? ' · pending' : '') + '</div>' +
       (e.note ? '<div class="n">' + esc(e.note) + '</div>' : '') + '</div>' +
       '<span class="amt">' + fmt(e.amount) + '</span>' +
       (e._pending ? '' : '<button class="del" data-del="' + esc(e.id) + '" aria-label="Delete">&#10005;</button>') +
       '</div>';
-  }).join('');
-  $('entries').innerHTML = eh ||
-    '<div class="hint" style="margin:6px 0">No entries yet for ' + monthName(month) + '.</div>';
+  }).join('') || '<div class="hint" style="margin:6px 0">Nothing spent yet this pay period.</div>';
 }
 
-function payBtn(c) {
-  return '<button class="' + (c.known ? 'pay' : 'set') + '" data-card="' +
-    esc(c.name) + '" data-act="pay">Payment</button>';
-}
-function setBtn(c) {
-  return '<button class="' + (c.known ? 'set' : 'pay') + '" data-card="' +
-    esc(c.name) + '" data-act="set">Set balance</button>';
-}
-
-// Months to clear a balance. With an APR this is real amortization; without one
-// it falls back to balance / payment, which understates a long loan.
 function monthsLeft(c) {
   if (!c.known || c.payment <= 0 || c.balance <= 0) return 0;
   if (!c.apr) return Math.ceil(c.balance / c.payment);
   var r = c.apr / 12;
-  if (c.payment <= c.balance * r) return -1;      // payment never clears the interest
+  if (c.payment <= c.balance * r) return -1;
   return Math.ceil(-Math.log(1 - r * c.balance / c.payment) / Math.log(1 + r));
 }
-
+function payBtn(c) {
+  return '<button class="' + (c.known ? 'pay' : 'set') + '" data-card="' + esc(c.name) +
+    '" data-act="pay">Payment</button>';
+}
+function setBtn(c) {
+  return '<button class="' + (c.known ? 'set' : 'pay') + '" data-card="' + esc(c.name) +
+    '" data-act="set">Set balance</button>';
+}
 function cardHtml(c, totals) {
   if (c.known) {
     totals.owed += c.balance;
     if (c.start > 0) totals.paidOff += Math.max(0, c.start - c.balance);
-  } else {
-    totals.unknown.push(c.name);
-    totals.paidOff += c.paidLogged;
-  }
-    var pct = (c.known && c.start > 0) ?
-      Math.max(0, Math.min(100, (1 - c.balance / c.start) * 100)) : 0;
-    var months = monthsLeft(c);
-    var id = c.name.replace(/[^a-z0-9]/gi, '_');
-    var body = c.known
-      ? '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
-        '<div class="meta"><span>' + Math.round(pct) + '% paid off</span><span>' +
-        (c.balance <= 0 ? 'Paid in full' :
-          (c.payment > 0
-            ? fmt(c.payment) + '/mo · ' + (months < 0 ? 'payment too low' : '~' + months + ' mo left')
-            : '')) + '</span></div>'
-      : '<div class="meta"><span>Payments logged: <b style="color:var(--ok)">' +
-        fmt(c.paidLogged) + '</b></span>' +
-        (c.lastPay ? '<span>last ' + esc(c.lastPay) + '</span>' : '') + '</div>';
-    return '<div class="card cc">' +
-      '<div class="head"><span class="nm">' + esc(c.name) + '</span>' +
-      (c.known ? '<span class="bal">' + fmt(c.balance) + '</span>'
-               : '<span class="bal unk">Balance unknown</span>') + '</div>' +
-      (c.note ? '<div class="note">' + esc(c.note) + '</div>' : '') + body +
-      '<div class="upd"><div class="amount-row"><span class="dollar">$</span>' +
-      '<input id="cb-' + id + '" type="number" inputmode="decimal" step="0.01" placeholder="' +
-      (c.known ? 'Amount' : 'Enter balance') + '"></div>' +
-      // On a card whose balance nobody has entered yet, entering it IS the job,
-      // so that button leads and takes the solid styling.
-      (c.known ? payBtn(c) + setBtn(c) : setBtn(c) + payBtn(c)) + '</div>' +
-      (c.updated ? '<div class="meta"><span>Updated ' + esc(c.updated) + '</span></div>' : '') +
-      '</div>';
+  } else { totals.unknown.push(c.name); totals.paidOff += c.paidLogged; }
+  var pct = (c.known && c.start > 0) ? Math.max(0, Math.min(100, (1 - c.balance / c.start) * 100)) : 0;
+  var months = monthsLeft(c);
+  var id = c.name.replace(/[^a-z0-9]/gi, '_');
+  var body = c.known
+    ? '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="meta"><span>' + Math.round(pct) + '% paid off</span><span>' +
+      (c.balance <= 0 ? 'Paid in full' :
+        (c.payment > 0 ? fmt(c.payment) + '/mo · ' + (months < 0 ? 'payment too low' : '~' + months + ' mo left') : '')) +
+      '</span></div>'
+    : '<div class="meta"><span>Payments logged: <b style="color:var(--ok)">' + fmt(c.paidLogged) +
+      '</b></span>' + (c.lastPay ? '<span>last ' + esc(c.lastPay) + '</span>' : '') + '</div>';
+  return '<div class="card cc">' +
+    '<div class="head"><span class="nm">' + esc(c.name) + '</span>' +
+    (c.known ? '<span class="bal">' + fmt(c.balance) + '</span>'
+             : '<span class="bal unk">Balance unknown</span>') + '</div>' +
+    (c.note ? '<div class="note">' + esc(c.note) + '</div>' : '') + body +
+    '<div class="upd"><div class="amount-row"><span class="dollar">$</span>' +
+    '<input id="cb-' + id + '" type="number" inputmode="decimal" step="0.01" placeholder="' +
+    (c.known ? 'Amount' : 'Enter balance') + '"></div>' +
+    (c.known ? payBtn(c) + setBtn(c) : setBtn(c) + payBtn(c)) + '</div>' +
+    (c.updated ? '<div class="meta"><span>Updated ' + esc(c.updated) + '</span></div>' : '') +
+    '</div>';
 }
 
-function renderCards() {
+function renderGoals() {
+  var d = projectDebtFree();
+  var paid = 0;
+  state.cards.forEach(function (c) {
+    if (c.known && c.start > 0) paid += Math.max(0, c.start - c.balance);
+    else if (!c.known) paid += c.paidLogged;
+  });
+  var startTotal = d.total + paid;
+  var pctPaid = startTotal > 0 ? Math.min(100, paid / startTotal * 100) : 0;
+  var h = '<div class="goal"><div class="gh"><span class="t">Debt free</span><span class="n">' +
+    (d.done ? 'Done' : d.months > 0 ? esc(monthLabelFrom(d.months)) : '—') + '</span></div>' +
+    '<div class="why">' + (d.months > 0
+      ? fmt0(d.total) + ' left at ' + fmt0(num('debt_monthly', 0)) + '/mo · about ' +
+        fmt0(d.interest) + ' of interest to get there'
+      : d.done ? 'Every balance you track is clear.' : 'Add balances below to see a date.') + '</div>' +
+    '<div class="bar"><i style="width:' + pctPaid + '%"></i></div>' +
+    '<div class="ends"><span>' + fmt0(paid) + ' paid off</span><span>' + fmt0(d.total) + ' to go</span></div>';
+  if (d.months > 0) {
+    h += '<div class="need">At <b>' + fmt0(num('debt_monthly', 0)) + '</b> a month, that is <b>' +
+      d.months + ' more ' + (d.months === 1 ? 'month' : 'months') + '</b>.</div>';
+  }
+  $('goalDebt').innerHTML = h + '</div>';
+
+  var rt = projectRetirement();
+  var pct = rt.target > 0 ? Math.min(100, rt.now / rt.target * 100) : 0;
+  var yrs = Math.floor(rt.months / 12), mos = rt.months % 12;
+  $('goalRetire').innerHTML = '<div class="goal">' +
+    '<div class="gh"><span class="t">Retirement at 68</span><span class="n">' +
+    (rt.now > 0 ? fmt0(rt.now) : '—') + '</span></div>' +
+    '<div class="why">Saved now, against a projected ' +
+    (rt.projected > 0 ? fmt0(rt.projected) : '—') + ' at retirement · ' +
+    (yrs > 0 ? yrs + 'y ' + mos + 'm' : mos + ' months') + ' to go</div>' +
+    '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
+    '<div class="ends"><span>' + Math.round(pct) + '% of the way</span><span>' +
+    esc(niceMonth(setting('retire_date', ''))) + '</span></div>' +
+    '<div class="need">' + (rt.projected > 0
+      ? 'Projected to be worth <b>' + fmt0(rt.projected) + '</b> by then — about <b>' +
+        fmt0(rt.swrMonthly) + '/mo</b> at a 4% withdrawal, on top of ' +
+        fmt0(num('ss_at_68', 0) + num('pension_monthly', 0)) + '/mo from Social Security and pensions.'
+      : 'Enter your balances in the check-in below and this fills in.') + '</div></div>';
+
+  if (document.activeElement !== $('ciA')) $('ciA').value = setting('balance_401a', '');
+  if (document.activeElement !== $('ci457')) $('ci457').value = setting('balance_457', '');
+  if (document.activeElement !== $('ciSav')) $('ciSav').value = setting('other_savings', '');
+  if (document.activeElement !== $('ciCon')) $('ciCon').value = setting('annual_contribution', '');
+  $('ciWhen').textContent = setting('checkin_date', '')
+    ? 'Last check-in ' + setting('checkin_date', '') : 'No check-in saved yet.';
+
   var totals = { owed: 0, paidOff: 0, unknown: [] };
-  var groups = [
-    { key: 'Card', label: 'Credit cards' },
-    { key: 'Loan', label: 'Loans' }
-  ];
   var html = '';
-  groups.forEach(function (g) {
+  [{ key: 'Card', label: 'Credit cards' }, { key: 'Loan', label: 'Loans' }].forEach(function (g) {
     var rows = state.cards.filter(function (c) { return (c.type || 'Card') === g.key; });
     if (!rows.length) return;
     var before = totals.owed;
     var body = rows.map(function (c) { return cardHtml(c, totals); }).join('');
-    var sub = totals.owed - before;
-    html += '<div class="grp"><span>' + g.label + '</span><span>' + fmt(sub) + '</span></div>' + body;
+    html += '<div class="grp"><span>' + g.label + '</span><span>' + fmt(totals.owed - before) +
+      '</span></div>' + body;
   });
   $('cardList').innerHTML = html;
-
   $('totOwed').textContent = fmt(totals.owed);
   $('totPaid').textContent = fmt(totals.paidOff);
   $('owedNote').textContent = totals.unknown.length
@@ -1093,21 +961,68 @@ function saveExpense() {
   var id = uuid();
   $('amount').value = ''; $('note').value = '';
   if (document.activeElement) document.activeElement.blur();
-
-  var params = { action: 'addExpense', id: id, date: date, person: person,
-                 category: cat, amount: amt, note: note, month: month, period: curPeriod };
-  mutate(params, 'Saved — ' + person + ' ' + cat + ' ' + fmt(amt), function () {
-    if (!state || date.slice(0, 7) !== month) return;
-    state.entries.unshift({ id: id, date: date, person: person, category: cat,
-                            amount: amt, note: note, _pending: true });
-    var b = budgetFor(person, cat);
-    if (b) b.spent += amt;
-  });
+  mutate({ action: 'addExpense', id: id, date: date, person: person, category: cat,
+           amount: amt, note: note, period: curPeriod },
+    'Saved — ' + person + ' · ' + cat + ' ' + fmt(amt), function () {
+      if (!state || !state.period) return;
+      if (date >= state.period.start && date <= state.period.end) {
+        state.entries.unshift({ id: id, date: date, person: person, category: cat,
+                                amount: amt, note: note, _pending: true });
+        var b = budgetFor(person, cat);
+        if (b) {
+          b.spent += amt;
+          state.period.envSpent += amt;
+          if (b.spent > b.budget) {
+            var over = Math.min(amt, b.spent - b.budget);
+            state.period.overspend += over;
+            state.period.safe -= over;
+          }
+        }
+      }
+    });
 }
 
 function bindEvents() {
   $('save').addEventListener('click', saveExpense);
   $('lockBtn').addEventListener('click', function () { lock('Locked'); });
+  document.querySelectorAll('nav button[data-v]').forEach(function (b) {
+    b.addEventListener('click', function () { show(b.dataset.v); });
+  });
+  $('pPrev').addEventListener('click', function () { shiftPeriod(-1); });
+  $('pNext').addEventListener('click', function () { shiftPeriod(1); });
+  $('bPrev').addEventListener('click', function () { shiftPeriod(-1); });
+  $('bNext').addEventListener('click', function () { shiftPeriod(1); });
+
+  $('billList').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button[data-row]');
+    if (!b) return;
+    var row = Number(b.dataset.row), nowPaid = b.dataset.paid !== '1';
+    if (row < 2) { toast('Still syncing — try again in a moment'); return; }
+    mutate({ action: 'togglePaid', row: row, paid: nowPaid ? 1 : 0, period: curPeriod },
+      null, function () {
+        state.period.bills.forEach(function (x) {
+          if (x.row !== row) return;
+          x.paid = nowPaid;
+          state.period.billsPaid += nowPaid ? x.amount : -x.amount;
+          state.period.billsLeft = state.period.billsTotal - state.period.billsPaid;
+        });
+      });
+  });
+
+  $('entries').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button[data-del]');
+    if (!b) return;
+    var id = b.dataset.del;
+    if (!confirm('Delete this entry?')) return;
+    mutate({ action: 'deleteExpense', id: id, period: curPeriod }, 'Entry deleted', function () {
+      state.entries = state.entries.filter(function (e) {
+        if (e.id !== id) return true;
+        var b2 = budgetFor(e.person, e.category);
+        if (b2) b2.spent -= e.amount;
+        return false;
+      });
+    });
+  });
 
   $('obToggle').addEventListener('click', function () {
     var open = $('obForm').style.display !== 'none';
@@ -1115,7 +1030,6 @@ function bindEvents() {
     $('obToggle').textContent = open ? '+ Add a one-off expense' : 'Never mind';
     if (!open) { $('obDue').value = todayStr(); $('obItem').focus(); }
   });
-
   $('obSave').addEventListener('click', function () {
     var item = $('obItem').value.trim();
     var amt = parseFloat($('obAmt').value);
@@ -1127,23 +1041,18 @@ function bindEvents() {
     $('obForm').style.display = 'none';
     $('obToggle').textContent = '+ Add a one-off expense';
     mutate({ action: 'addBill', bperiod: curPeriod, item: item, amount: amt, due: due,
-             month: month, period: curPeriod },
-      'Added ' + item + ' · ' + fmt(amt), function () {
-        if (!state || !state.period) return;
-        var p2 = due.split('-');
-        state.period.bills.push({ row: -1, item: item, amount: amt, paid: false, auto: false,
-          dueISO: due,
-          due: new Date(+p2[0], +p2[1] - 1, +p2[2])
-            .toLocaleString('en-US', { month: 'short', day: 'numeric' }) });
-        state.period.bills.sort(function (a, b) { return a.dueISO < b.dueISO ? -1 : 1; });
-        state.period.budgeted += amt;
-        state.period.left += amt;
-        state.period.cashLeft -= amt;
-      });
+             period: curPeriod }, 'Added ' + item + ' · ' + fmt(amt), function () {
+      state.period.bills.push({ row: -1, item: item, amount: amt, paid: false, auto: false,
+        dueISO: due, due: dayLabel(due) });
+      state.period.bills.sort(function (a, b) { return a.dueISO < b.dueISO ? -1 : 1; });
+      state.period.billsTotal += amt;
+      state.period.billsLeft += amt;
+      state.period.safe -= amt;
+    });
   });
 
   $('ciSave').addEventListener('click', function () {
-    var p = { action: 'saveSettings', month: month, period: curPeriod,
+    var p = { action: 'saveSettings', period: curPeriod,
               s_balance_401a: $('ciA').value.trim(),
               s_balance_457: $('ci457').value.trim(),
               s_other_savings: $('ciSav').value.trim(),
@@ -1159,50 +1068,6 @@ function bindEvents() {
     });
   });
 
-  document.querySelectorAll('nav button[data-v]').forEach(function (b) {
-    b.addEventListener('click', function () { show(b.dataset.v); });
-  });
-
-  $('mPrev').addEventListener('click', function () { shiftMonth(-1); });
-  $('mNext').addEventListener('click', function () { shiftMonth(1); });
-  $('pPrev').addEventListener('click', function () { shiftPeriod(-1); });
-  $('pNext').addEventListener('click', function () { shiftPeriod(1); });
-
-  $('billList').addEventListener('click', function (ev) {
-    var b = ev.target.closest('button[data-row]');
-    if (!b) return;
-    var row = Number(b.dataset.row), nowPaid = b.dataset.paid !== '1';
-    if (row < 2) { toast('Still syncing — try again in a moment'); return; }
-    mutate({ action: 'togglePaid', row: row, paid: nowPaid ? 1 : 0,
-             month: month, period: curPeriod }, null, function () {
-      if (!state || !state.period) return;
-      state.period.bills.forEach(function (x) {
-        if (x.row === row) {
-          x.paid = nowPaid;
-          state.period.paid += nowPaid ? x.amount : -x.amount;
-          state.period.left = state.period.budgeted - state.period.paid;
-        }
-      });
-    });
-  });
-
-  $('entries').addEventListener('click', function (ev) {
-    var b = ev.target.closest('button[data-del]');
-    if (!b) return;
-    var id = b.dataset.del;
-    if (!confirm('Delete this entry?')) return;
-    mutate({ action: 'deleteExpense', id: id, month: month, period: curPeriod },
-      'Entry deleted', function () {
-        if (!state) return;
-        state.entries = state.entries.filter(function (e) {
-          if (e.id !== id) return true;
-          var b2 = budgetFor(e.person, e.category);
-          if (b2) b2.spent -= e.amount;
-          return false;
-        });
-      });
-  });
-
   $('cardList').addEventListener('click', function (ev) {
     var b = ev.target.closest('button[data-card]');
     if (!b) return;
@@ -1212,49 +1077,38 @@ function bindEvents() {
     if (isNaN(v) || v < 0) { toast('Enter an amount first'); return; }
     if (el) el.value = '';
     if (act === 'pay') {
-      mutate({ action: 'logPayment', card: name, amount: v, id: uuid(),
-               month: month, period: curPeriod }, name + ' payment logged ' + fmt(v), function () {
-        if (!state) return;
-        state.cards.forEach(function (c) {
-          if (c.name !== name) return;
-          c.paidLogged += v;
-          if (c.known) c.balance = Math.max(0, c.balance - v);
+      mutate({ action: 'logPayment', card: name, amount: v, id: uuid(), period: curPeriod },
+        name + ' payment logged ' + fmt(v), function () {
+          state.cards.forEach(function (c) {
+            if (c.name !== name) return;
+            c.paidLogged += v;
+            if (c.known) c.balance = Math.max(0, c.balance - v);
+          });
         });
-      });
     } else {
-      mutate({ action: 'setBalance', card: name, amount: v,
-               month: month, period: curPeriod }, name + ' balance set to ' + fmt(v), function () {
-        if (!state) return;
-        state.cards.forEach(function (c) {
-          if (c.name !== name) return;
-          c.balance = v; c.known = true;
-          if (!c.start) c.start = v;
+      mutate({ action: 'setBalance', card: name, amount: v, period: curPeriod },
+        name + ' balance set to ' + fmt(v), function () {
+          state.cards.forEach(function (c) {
+            if (c.name !== name) return;
+            c.balance = v; c.known = true;
+            if (!c.start) c.start = v;
+          });
         });
-      });
     }
   });
 
   window.addEventListener('online', function () { renderBanners(); refresh({ spin: false }); });
   window.addEventListener('offline', renderBanners);
   document.addEventListener('visibilitychange', function () {
-    // Refresh on return to the app, but only when unlocked.
     if (!document.hidden && $('gate').classList.contains('hide')) refresh({ spin: false });
   });
-}
-
-function shiftMonth(dir) {
-  var p = month.split('-'), y = +p[0], m = +p[1] + dir;
-  if (m === 0) { m = 12; y--; }
-  if (m === 13) { m = 1; y++; }
-  month = y + '-' + pad(m);
-  refresh();
-}
-function shiftPeriod(dir) {
-  if (!state || !state.periods || !state.periods.length) return;
-  var i = state.periods.indexOf(curPeriod) + dir;
-  if (i < 0 || i >= state.periods.length) return;
-  curPeriod = state.periods[i];
-  refresh();
+  // Catch checkmarks made directly in the Google Sheet: quiet refresh every
+  // minute while the app is open, unlocked, and online.
+  setInterval(function () {
+    if (!document.hidden && navigator.onLine && $('gate').classList.contains('hide') && !syncing) {
+      refresh({ spin: false });
+    }
+  }, 60000);
 }
 
 function buildSegs() {
@@ -1272,7 +1126,7 @@ function buildSegs() {
     });
   }
   seg($('segPerson'), PEOPLE, person, function (v) {
-    person = v; localStorage.setItem(LS.person, v); addHint();
+    person = v; localStorage.setItem(LS.person, v); addHint(); renderHome();
   });
   seg($('segCat'), CATS, cat, function (v) {
     cat = v; localStorage.setItem(LS.cat, v); addHint();
@@ -1280,27 +1134,20 @@ function buildSegs() {
 }
 
 // ---------- boot ----------
-function boot() {
-  $('date').value = todayStr();
-  $('today').textContent = new Date()
-    .toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
-  buildSegs(); buildPad(); bindEvents();
-
-  state = load(LS.state, null);
-  if (state && state.period) curPeriod = state.period.name;
-  renderBanners(); render();
-
-  if (pin) { $('gate').classList.add('hide'); refresh(); }
-  else { $('gate').classList.remove('hide'); }
-
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function () {
-      navigator.serviceWorker.register('./sw.js').catch(function () {});
-    });
-  }
+$('date').value = todayStr();
+$('today').textContent = new Date().toLocaleString('en-US',
+  { weekday: 'short', month: 'short', day: 'numeric' });
+buildSegs(); buildPad(); bindEvents();
+state = load(LS.state, null);
+if (state && state.period) curPeriod = state.period.name;
+renderBanners(); render();
+if (pin) { $('gate').classList.add('hide'); refresh(); }
+else $('gate').classList.remove('hide');
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  });
 }
-
-boot();
 })();
 </script>
 </body>
