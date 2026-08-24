@@ -127,6 +127,21 @@
   .bill.paid .amt{color:var(--muted)}
   .auto-b{font-size:10.5px; font-weight:700; letter-spacing:.4px; color:var(--accent);
       border:1px solid var(--accent); border-radius:6px; padding:1px 5px; margin-left:6px; vertical-align:2px}
+  .bill.env{background:var(--bg); border-radius:10px; padding:11px 10px; margin:6px 0; border-top:none}
+  .bill.env + .bill{border-top:none}
+  .bill.env .what .c{font-weight:700}
+  .bill.env.paid .what .c{text-decoration:none; color:inherit}
+  .chk.auto{cursor:default; border-style:dashed; border-color:#d3d8df}
+  .bill.env.paid .chk{background:var(--ok); border-color:var(--ok); border-style:solid}
+  .env-b{font-size:10.5px; font-weight:700; letter-spacing:.4px; color:var(--muted);
+      border:1px solid var(--line); border-radius:6px; padding:1px 5px; margin-left:6px; vertical-align:2px}
+  .minibar{height:5px; border-radius:99px; background:var(--line); overflow:hidden; margin-top:6px}
+  .minibar i{display:block; height:100%; background:var(--accent)}
+  .minibar i.warn{background:var(--warn)} .minibar i.over{background:var(--over)}
+  .minibar i.done{background:var(--ok)}
+  .rec-d{font-size:11.5px; font-weight:700; color:var(--muted); text-transform:uppercase;
+      letter-spacing:.4px; padding:10px 2px 2px}
+  .cnt{float:right; font-weight:600; color:var(--muted); text-transform:none; letter-spacing:0}
   .ptiles{display:flex; gap:8px}
   .ptile{flex:1; background:var(--bg); border-radius:10px; padding:9px 10px}
   .ptile .k{font-size:11px; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:.4px}
@@ -280,6 +295,14 @@
       <div class="hint" style="margin-top:6px">Bills and card payments don't go here —
         check bills off on the Bills tab, log card payments on Goals.</div>
     </div>
+
+    <div class="card">
+      <div class="section-h">Last 30 days<span class="cnt" id="recCount"></span></div>
+      <div class="hint" style="margin:0 0 2px">Already in here? Then it's entered — don't add it twice.</div>
+      <input id="recFind" type="text" placeholder="Search notes, e.g. Publix" style="margin-top:8px">
+      <div id="recentList"></div>
+      <button class="btn ghost" id="recMore" style="display:none; margin-top:8px">Show all</button>
+    </div>
   </div>
 
   <!-- BILLS -->
@@ -405,6 +428,10 @@ function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch
 function pad(n) { return (n < 10 ? '0' : '') + n; }
 function todayStr() {
   var d = new Date();
+  return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+}
+function recCutoff() {
+  var d = new Date(); d.setDate(d.getDate() - 29);
   return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
 }
 function fmt(n) {
@@ -702,7 +729,7 @@ function renderBanners() {
 
 function render() {
   if (!state) return;
-  addHint(); renderHome(); renderBills(); renderBudget(); renderGoals();
+  addHint(); renderHome(); renderRecent(); renderBills(); renderBudget(); renderGoals();
 }
 
 function addHint() {
@@ -726,8 +753,8 @@ function renderHome() {
   $('safeTitle').textContent = 'Safe to spend · ' + p.name;
   $('safeAmt').textContent = fmt0(p.safe);
   $('safeAmt').classList.toggle('neg', p.safe < 0);
-  $('safeSub').textContent = 'Income ' + fmt0(p.income) + ' − bills ' + fmt0(p.billsTotal) +
-    ' − envelopes ' + fmt0(p.envTotal) +
+  $('safeSub').textContent = 'Income ' + fmt0(p.income) +
+    ' − bills and set-asides ' + fmt0(p.billsTotal) +
     (p.overspend > 0 ? ' − ' + fmt0(p.overspend) + ' over budget' : '');
 
   var food = null;
@@ -751,7 +778,7 @@ function renderHome() {
   var today = todayStr();
   var horizon = new Date(); horizon.setDate(horizon.getDate() + 7);
   var hIso = horizon.getFullYear() + '-' + pad(horizon.getMonth() + 1) + '-' + pad(horizon.getDate());
-  var soon = unpaid.filter(function (b) { return b.dueISO && b.dueISO <= hIso; });
+  var soon = unpaid.filter(function (b) { return !b.envelope && b.dueISO && b.dueISO <= hIso; });
   $('dueSoon').innerHTML = soon.length ? soon.map(function (b) {
     var d = b.dueISO.split('-');
     var dt = new Date(+d[0], +d[1] - 1, +d[2]);
@@ -779,13 +806,14 @@ function renderBills() {
 
   $('periodSummary').innerHTML =
     '<div class="ptiles">' +
-      '<div class="ptile"><div class="k">Bills</div><div class="v">' + fmt0(p.billsTotal) + '</div></div>' +
+      '<div class="ptile"><div class="k">Budgeted</div><div class="v">' + fmt0(p.billsTotal) + '</div></div>' +
       '<div class="ptile"><div class="k">Paid</div><div class="v" style="color:var(--ok)">' + fmt0(p.billsPaid) + '</div></div>' +
       '<div class="ptile"><div class="k">Left</div><div class="v" style="color:' +
         (p.billsLeft > 0 ? 'var(--warn)' : 'var(--ok)') + '">' + fmt0(p.billsLeft) + '</div></div>' +
     '</div>';
 
   $('billList').innerHTML = p.bills.map(function (b) {
+    if (b.envelope) return envBillHtml(b);
     return '<div class="bill' + (b.paid ? ' paid' : '') + '">' +
       '<button class="chk" data-row="' + b.row + '" data-paid="' + (b.paid ? 1 : 0) + '"' +
       ' aria-label="Mark paid">' + (b.paid ? '&#10003;' : '') + '</button>' +
@@ -794,6 +822,74 @@ function renderBills() {
       '<div class="n">Due ' + esc(b.due) + '</div></div>' +
       '<span class="amt">' + fmt(b.amount) + '</span></div>';
   }).join('') || '<div class="hint">No bills in this pay period.</div>';
+}
+
+// A set-aside line: same row as a bill, but it ticks itself as the envelope empties.
+function envBillHtml(b) {
+  var spent = b.spent || 0, left = b.amount - spent;
+  var pct = b.amount ? Math.min(spent / b.amount * 100, 100) : 0;
+  var cls = spent > b.amount ? 'over'
+          : spent === b.amount ? 'done'
+          : spent > b.amount * 0.8 ? 'warn' : '';
+  return '<div class="bill env' + (b.paid ? ' paid' : '') + '">' +
+    '<button class="chk auto" data-env="1" aria-label="Spent automatically">' +
+      (b.paid ? '&#10003;' : '') + '</button>' +
+    '<div class="what"><div class="c">' + esc(b.item) +
+      '<span class="env-b">SET ASIDE</span></div>' +
+    '<div class="n">' + fmt(spent) + ' spent of ' + fmt(b.amount) + ' · ' +
+      (left >= 0 ? '<b>' + fmt(left) + '</b> left' :
+        '<b style="color:var(--over)">' + fmt(-left) + '</b> over') + '</div>' +
+    '<div class="minibar"><i class="' + cls + '" style="width:' + pct + '%"></i></div></div>' +
+    '<span class="amt">' + fmt(b.amount) + '</span></div>';
+}
+
+var recAll = false;
+
+function renderRecent() {
+  var list = (state.recent || []).slice();
+  // Anything just saved offline is already sitting in entries; show it here too.
+  (state.entries || []).forEach(function (e) {
+    if (!e._pending) return;
+    if (!list.some(function (x) { return x.id === e.id; })) list.unshift(e);
+  });
+  var q = ($('recFind').value || '').trim().toLowerCase();
+  if (q) {
+    list = list.filter(function (e) {
+      return (e.note || '').toLowerCase().indexOf(q) >= 0 ||
+             (e.category || '').toLowerCase().indexOf(q) >= 0 ||
+             (e.person || '').toLowerCase().indexOf(q) >= 0;
+    });
+  }
+  var total = 0;
+  list.forEach(function (e) { total += e.amount; });
+  $('recCount').textContent = list.length
+    ? list.length + (list.length === 1 ? ' entry · ' : ' entries · ') + fmt0(total)
+    : '';
+
+  var LIM = 8;
+  var shown = (recAll || q) ? list : list.slice(0, LIM);
+  $('recMore').style.display = (!q && list.length > LIM) ? 'block' : 'none';
+  $('recMore').textContent = recAll ? 'Show less' : 'Show all ' + list.length;
+
+  var html = '', lastDay = '';
+  shown.forEach(function (e) {
+    if (e.date !== lastDay) {
+      lastDay = e.date;
+      html += '<div class="rec-d">' + dayLabel(e.date) +
+        (e.date === todayStr() ? ' · today' : '') + '</div>';
+    }
+    var pi = PEOPLE.indexOf(e.person); if (pi < 0) pi = 0;
+    html += '<div class="entry' + (e._pending ? ' pending' : '') + '">' +
+      '<span class="badge p' + pi + '">' + esc(e.person) + '</span>' +
+      '<div class="what"><div class="c">' + esc(e.category) +
+        (e._pending ? ' · pending' : '') + '</div>' +
+      (e.note ? '<div class="n">' + esc(e.note) + '</div>' : '') + '</div>' +
+      '<span class="amt">' + fmt(e.amount) + '</span></div>';
+  });
+  $('recentList').innerHTML = html ||
+    '<div class="hint" style="margin:8px 0">' +
+    (q ? 'Nothing matching &ldquo;' + esc(q) + '&rdquo; in the last 30 days.'
+       : 'Nothing entered in the last 30 days.') + '</div>';
 }
 
 function renderBudget() {
@@ -970,8 +1066,17 @@ function saveExpense() {
                                 amount: amt, note: note, _pending: true });
         var b = budgetFor(person, cat);
         if (b) {
+          var was = Math.min(b.spent, b.budget);
           b.spent += amt;
           state.period.envSpent += amt;
+          // the matching set-aside line on the Bills tab moves with it
+          state.period.bills.forEach(function (x) {
+            if (!x.envelope || x.owner !== b.owner || x.category !== b.category) return;
+            x.spent = b.spent;
+            x.paid = x.amount > 0 && b.spent >= x.amount;
+          });
+          state.period.billsPaid += Math.min(b.spent, b.budget) - was;
+          state.period.billsLeft = state.period.billsTotal - state.period.billsPaid;
           if (b.spent > b.budget) {
             var over = Math.min(amt, b.spent - b.budget);
             state.period.overspend += over;
@@ -979,11 +1084,17 @@ function saveExpense() {
           }
         }
       }
+      if (state.recent && date >= recCutoff()) {
+        state.recent.unshift({ id: id, date: date, person: person, category: cat,
+                               amount: amt, note: note, _pending: true });
+      }
     });
 }
 
 function bindEvents() {
   $('save').addEventListener('click', saveExpense);
+  $('recFind').addEventListener('input', function () { renderRecent(); });
+  $('recMore').addEventListener('click', function () { recAll = !recAll; renderRecent(); });
   $('lockBtn').addEventListener('click', function () { lock('Locked'); });
   document.querySelectorAll('nav button[data-v]').forEach(function (b) {
     b.addEventListener('click', function () { show(b.dataset.v); });
@@ -994,6 +1105,10 @@ function bindEvents() {
   $('bNext').addEventListener('click', function () { shiftPeriod(1); });
 
   $('billList').addEventListener('click', function (ev) {
+    if (ev.target.closest('button[data-env]')) {
+      toast('Set-asides tick themselves once the envelope is spent');
+      return;
+    }
     var b = ev.target.closest('button[data-row]');
     if (!b) return;
     var row = Number(b.dataset.row), nowPaid = b.dataset.paid !== '1';
@@ -1001,7 +1116,7 @@ function bindEvents() {
     mutate({ action: 'togglePaid', row: row, paid: nowPaid ? 1 : 0, period: curPeriod },
       null, function () {
         state.period.bills.forEach(function (x) {
-          if (x.row !== row) return;
+          if (x.envelope || x.row !== row) return;
           x.paid = nowPaid;
           state.period.billsPaid += nowPaid ? x.amount : -x.amount;
           state.period.billsLeft = state.period.billsTotal - state.period.billsPaid;

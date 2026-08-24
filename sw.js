@@ -2,7 +2,7 @@
    Caches the app shell for instant open and offline use.
    API traffic is never cached — the page keeps its own last-known copy. */
 
-var VERSION = 'fb2-v1';
+var VERSION = 'fb2-v2';
 var SHELL = [
   './', './index.html', './config.js', './manifest.webmanifest',
   './icons/icon-180.png', './icons/icon-192.png',
