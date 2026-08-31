@@ -57,6 +57,10 @@
   .amount-row .dollar{position:absolute; left:13px; top:50%; transform:translateY(-50%);
       font-size:18px; color:var(--muted)}
   .amount-row input{padding-left:30px}
+  .entry .amt.back{color:var(--ok)}
+  .back-b{font-size:10px; font-weight:700; letter-spacing:.04em; color:var(--ok);
+    border:1px solid var(--ok); border-radius:4px; padding:1px 4px; margin-left:6px;
+    vertical-align:1px}
 
   .btn{width:100%; padding:15px 0; font-size:17px; font-weight:700; border:none; border-radius:12px;
       background:var(--accent); color:var(--accent-ink); cursor:pointer; margin-top:16px; font-family:inherit}
@@ -282,7 +286,9 @@
       <div class="seg" id="segPerson"></div>
       <label>What kind of spending</label>
       <div class="seg" id="segCat"></div>
-      <label>Amount</label>
+      <label>Money out, or back in</label>
+      <div class="seg" id="segDir"></div>
+      <label id="amtLabel">Amount spent</label>
       <div class="amount-row"><span class="dollar">$</span>
         <input id="amount" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0.00">
       </div>
@@ -292,7 +298,7 @@
       <input id="note" type="text" placeholder="e.g. Publix, pharmacy">
       <button class="btn" id="save">Save expense</button>
       <div class="hint" id="addHint"></div>
-      <div class="hint" style="margin-top:6px">Bills and card payments don't go here —
+      <div class="hint" style="margin-top:6px" id="addNote">Bills and card payments don't go here —
         check bills off on the Bills tab, log card payments on Goals.</div>
     </div>
 
@@ -416,6 +422,9 @@ var pin = localStorage.getItem(LS.pin) || '';
 var person = localStorage.getItem(LS.person) || PEOPLE[0];
 if (PEOPLE.indexOf(person) < 0) person = PEOPLE[0];
 var cat = localStorage.getItem(LS.cat) || CATS[0];
+// Spend or credit. Always starts at 'Spent' — putting money back is a deliberate choice.
+var DIRS = ['Spent', 'Added back'];
+var dir = DIRS[0];
 if (CATS.indexOf(cat) < 0) cat = CATS[0];
 var curPeriod = null;               // pay period being viewed (null = server picks today's)
 var syncing = false;
@@ -440,6 +449,11 @@ function fmt(n) {
   return neg ? '-' + s : s;
 }
 function fmt0(n) { return fmt(Math.round(Number(n) || 0)); }
+// A credit is stored as a negative expense; it reads as +$x, in green.
+function amtHtml(n) {
+  return n < 0 ? '<span class="amt back">+' + fmt(-n) + '</span>'
+               : '<span class="amt">' + fmt(n) + '</span>';
+}
 function esc(s) {
   return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
     .replace(/>/g, '&gt;').replace(/'/g, '&#39;').replace(/"/g, '&quot;');
@@ -742,6 +756,24 @@ function addHint() {
     fmt(b.budget) + ' this pay period';
 }
 
+// Retitles the amount field, the button and the footnote when the toggle moves.
+function applyDir() {
+  var back = dir !== 'Spent';
+  $('amtLabel').textContent = back ? 'Amount going back in' : 'Amount spent';
+  $('save').textContent = back ? 'Add back to ' + cat : 'Save expense';
+  $('note').placeholder = back ? 'e.g. Publix return, cash back, top-up'
+                               : 'e.g. Publix, pharmacy';
+  $('addNote').innerHTML = back
+    ? 'Money back in raises what\'s left in this category — refunds, returns, ' +
+      'reimbursements, or topping the envelope up.'
+    : 'Bills and card payments don\'t go here — ' +
+      'check bills off on the Bills tab, log card payments on Goals.';
+  var el = $('segDir');
+  if (el) el.querySelectorAll('button').forEach(function (x) {
+    x.classList.toggle('on', x.dataset.v === dir);
+  });
+}
+
 function periodHeading(el) {
   var p = state.period;
   el.innerHTML = esc(p.name) + '<small>' + dayLabel(p.start) + ' – ' + dayLabel(p.end) +
@@ -827,7 +859,7 @@ function renderBills() {
 // A set-aside line: same row as a bill, but it ticks itself as the envelope empties.
 function envBillHtml(b) {
   var spent = b.spent || 0, left = b.amount - spent;
-  var pct = b.amount ? Math.min(spent / b.amount * 100, 100) : 0;
+  var pct = b.amount ? Math.max(0, Math.min(spent / b.amount * 100, 100)) : 0;
   var cls = spent > b.amount ? 'over'
           : spent === b.amount ? 'done'
           : spent > b.amount * 0.8 ? 'warn' : '';
@@ -882,9 +914,10 @@ function renderRecent() {
     html += '<div class="entry' + (e._pending ? ' pending' : '') + '">' +
       '<span class="badge p' + pi + '">' + esc(e.person) + '</span>' +
       '<div class="what"><div class="c">' + esc(e.category) +
+        (e.amount < 0 ? '<span class="back-b">BACK IN</span>' : '') +
         (e._pending ? ' · pending' : '') + '</div>' +
       (e.note ? '<div class="n">' + esc(e.note) + '</div>' : '') + '</div>' +
-      '<span class="amt">' + fmt(e.amount) + '</span></div>';
+      amtHtml(e.amount) + '</div>';
   });
   $('recentList').innerHTML = html ||
     '<div class="hint" style="margin:8px 0">' +
@@ -906,7 +939,7 @@ function renderBudget() {
     if (!rows.length) return;
     html += '<div class="section-h">' + esc(sec.label) + '</div>';
     rows.forEach(function (b) {
-      var pct = b.budget ? Math.min(b.spent / b.budget * 100, 100) : 0;
+      var pct = b.budget ? Math.max(0, Math.min(b.spent / b.budget * 100, 100)) : 0;
       var cls = b.spent > b.budget ? 'over' : (b.spent > b.budget * 0.8 ? 'warn' : '');
       var left = b.budget - b.spent;
       html += '<div class="brow"><div class="t"><span class="who">' + esc(b.category) + '</span>' +
@@ -929,9 +962,10 @@ function renderBudget() {
     return '<div class="entry' + (e._pending ? ' pending' : '') + '">' +
       '<span class="badge p' + pi + '">' + esc(e.person) + '</span>' +
       '<div class="what"><div class="c">' + esc(e.category) + ' · ' + dayLabel(e.date) +
+      (e.amount < 0 ? '<span class="back-b">BACK IN</span>' : '') +
       (e._pending ? ' · pending' : '') + '</div>' +
       (e.note ? '<div class="n">' + esc(e.note) + '</div>' : '') + '</div>' +
-      '<span class="amt">' + fmt(e.amount) + '</span>' +
+      amtHtml(e.amount) +
       (e._pending ? '' : '<button class="del" data-del="' + esc(e.id) + '" aria-label="Delete">&#10005;</button>') +
       '</div>';
   }).join('') || '<div class="hint" style="margin:6px 0">Nothing spent yet this pay period.</div>';
@@ -1050,23 +1084,33 @@ function renderGoals() {
 
 // ---------- actions ----------
 function saveExpense() {
-  var amt = parseFloat($('amount').value);
-  if (!amt || amt <= 0) { toast('Enter an amount'); return; }
+  var raw = parseFloat($('amount').value);
+  if (!raw || raw <= 0) { toast('Enter an amount'); return; }
+  var back = dir !== 'Spent';
+  var amt = back ? -raw : raw;          // a credit is a negative expense
   var date = $('date').value || todayStr();
   var note = $('note').value.trim();
   var id = uuid();
   $('amount').value = ''; $('note').value = '';
   if (document.activeElement) document.activeElement.blur();
+  var msg = back ? 'Added back — ' + fmt(raw) + ' to ' + person + ' · ' + cat
+                 : 'Saved — ' + person + ' · ' + cat + ' ' + fmt(amt);
+  dir = DIRS[0]; applyDir();            // next entry starts as a spend again
   mutate({ action: 'addExpense', id: id, date: date, person: person, category: cat,
            amount: amt, note: note, period: curPeriod },
-    'Saved — ' + person + ' · ' + cat + ' ' + fmt(amt), function () {
+    msg, function () {
       if (!state || !state.period) return;
       if (date >= state.period.start && date <= state.period.end) {
         state.entries.unshift({ id: id, date: date, person: person, category: cat,
                                 amount: amt, note: note, _pending: true });
         var b = budgetFor(person, cat);
         if (b) {
-          var was = Math.min(b.spent, b.budget);
+          // Mirrors the server: an envelope counts as "paid" only between zero and
+          // its size, and only the part past its size is overspend. Both move as a
+          // delta, so a credit walks them back exactly the way a spend walked them up.
+          var inEnv = function (v) { return Math.max(0, Math.min(v, b.budget)); };
+          var overOf = function (v) { return Math.max(0, v - b.budget); };
+          var wasPaid = inEnv(b.spent), wasOver = overOf(b.spent);
           b.spent += amt;
           state.period.envSpent += amt;
           // the matching set-aside line on the Bills tab moves with it
@@ -1075,13 +1119,11 @@ function saveExpense() {
             x.spent = b.spent;
             x.paid = x.amount > 0 && b.spent >= x.amount;
           });
-          state.period.billsPaid += Math.min(b.spent, b.budget) - was;
+          state.period.billsPaid += inEnv(b.spent) - wasPaid;
           state.period.billsLeft = state.period.billsTotal - state.period.billsPaid;
-          if (b.spent > b.budget) {
-            var over = Math.min(amt, b.spent - b.budget);
-            state.period.overspend += over;
-            state.period.safe -= over;
-          }
+          var dOver = overOf(b.spent) - wasOver;
+          state.period.overspend += dOver;
+          state.period.safe -= dOver;
         }
       }
       if (state.recent && date >= recCutoff()) {
@@ -1244,15 +1286,16 @@ function buildSegs() {
     person = v; localStorage.setItem(LS.person, v); addHint(); renderHome();
   });
   seg($('segCat'), CATS, cat, function (v) {
-    cat = v; localStorage.setItem(LS.cat, v); addHint();
+    cat = v; localStorage.setItem(LS.cat, v); addHint(); applyDir();
   });
+  seg($('segDir'), DIRS, dir, function (v) { dir = v; applyDir(); });
 }
 
 // ---------- boot ----------
 $('date').value = todayStr();
 $('today').textContent = new Date().toLocaleString('en-US',
   { weekday: 'short', month: 'short', day: 'numeric' });
-buildSegs(); buildPad(); bindEvents();
+buildSegs(); buildPad(); bindEvents(); applyDir();
 state = load(LS.state, null);
 if (state && state.period) curPeriod = state.period.name;
 renderBanners(); render();
