@@ -58,6 +58,9 @@
       font-size:18px; color:var(--muted)}
   .amount-row input{padding-left:30px}
   .entry .amt.back{color:var(--ok)}
+  .today-b{font-size:11px; font-weight:700; letter-spacing:.03em; text-transform:uppercase;
+    color:var(--accent); background:transparent; border:1px solid var(--accent);
+    border-radius:999px; padding:2px 9px; margin-left:8px; vertical-align:2px; cursor:pointer}
   .back-b{font-size:10px; font-weight:700; letter-spacing:.04em; color:var(--ok);
     border:1px solid var(--ok); border-radius:4px; padding:1px 4px; margin-left:6px;
     vertical-align:1px}
@@ -427,6 +430,10 @@ var DIRS = ['Spent', 'Added back'];
 var dir = DIRS[0];
 if (CATS.indexOf(cat) < 0) cat = CATS[0];
 var curPeriod = null;               // pay period being viewed (null = server picks today's)
+// The app follows the calendar unless you deliberately arrow to another period.
+// Without this it would keep asking for whatever period was last on screen, and
+// a rolled-over pay period would never appear.
+var pinned = false;
 var syncing = false;
 var useJsonp = false;
 
@@ -548,9 +555,11 @@ function setState(d) {
 }
 function refresh(opts) {
   opts = opts || {};
+  if (opts.unpin) pinned = false;
   if (!navigator.onLine) { renderBanners(); render(); return Promise.resolve(); }
   if (opts.spin !== false) busy(true);
-  return flush().then(function () { return api({ action: 'status', period: curPeriod }); })
+  return flush()
+    .then(function () { return api({ action: 'status', period: pinned ? curPeriod : null }); })
     .then(function (d) { setState(d); busy(false); renderBanners(); render(); })
     .catch(function (e) {
       busy(false); renderBanners(); render();
@@ -644,8 +653,12 @@ function shiftPeriod(dir) {
   var i = state.periods.indexOf(curPeriod) + dir;
   if (i < 0 || i >= state.periods.length) return;
   curPeriod = state.periods[i];
+  pinned = true;
   refresh();
 }
+
+// Back to the pay period today falls in.
+function goToday() { pinned = false; curPeriod = null; refresh(); }
 
 // ---------- projections ----------
 function setting(key, d) {
@@ -776,7 +789,11 @@ function applyDir() {
 
 function periodHeading(el) {
   var p = state.period;
-  el.innerHTML = esc(p.name) + '<small>' + dayLabel(p.start) + ' – ' + dayLabel(p.end) +
+  // state.currentPeriod arrives once Code.gs is redeployed; until then, no chip.
+  var off = state.currentPeriod && state.currentPeriod !== p.name;
+  el.innerHTML = esc(p.name) +
+    (off ? ' <button class="today-b" data-today="1">Today</button>' : '') +
+    '<small>' + dayLabel(p.start) + ' – ' + dayLabel(p.end) +
     (p.pension ? ' · salary + pension' : ' · salary') + '</small>';
 }
 
@@ -1141,6 +1158,9 @@ function bindEvents() {
   document.querySelectorAll('nav button[data-v]').forEach(function (b) {
     b.addEventListener('click', function () { show(b.dataset.v); });
   });
+  document.addEventListener('click', function (ev) {
+    if (ev.target.closest('button[data-today]')) goToday();
+  });
   $('pPrev').addEventListener('click', function () { shiftPeriod(-1); });
   $('pNext').addEventListener('click', function () { shiftPeriod(1); });
   $('bPrev').addEventListener('click', function () { shiftPeriod(-1); });
@@ -1256,8 +1276,12 @@ function bindEvents() {
 
   window.addEventListener('online', function () { renderBanners(); refresh({ spin: false }); });
   window.addEventListener('offline', renderBanners);
+  // Reopening the app returns to today's pay period — the 60s poll below does
+  // not, so a period you arrowed to stays put while you're reading it.
   document.addEventListener('visibilitychange', function () {
-    if (!document.hidden && $('gate').classList.contains('hide')) refresh({ spin: false });
+    if (!document.hidden && $('gate').classList.contains('hide')) {
+      refresh({ spin: false, unpin: true });
+    }
   });
   // Catch checkmarks made directly in the Google Sheet: quiet refresh every
   // minute while the app is open, unlocked, and online.
